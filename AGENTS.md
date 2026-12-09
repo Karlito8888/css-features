@@ -2,7 +2,7 @@
 
 `https://css.charmaweb.com`, remote `Karlito8888/css-features`, branch `main`. Project card:
 `~/.omp/agent/bank/css-features.md`. Sibling of `~/Bureau/html` with the same mechanics
-(sync, previews, showcases, deployment): a change to a shared mechanic goes to both repos.
+(sync, previews, showcases, deployment).
 
 ## Commands
 

@@ -181,8 +181,10 @@
      "name": "position-area",
      "kind": "property",
      "spec": "https://drafts.csswg.org/css-anchor-position-1/#propdef-position-area",
-     "extended": [],
-     "syntax": "none | <position-area>",
+     "extended": [
+      "https://drafts.csswg.org/css-spatial-1/"
+     ],
+     "syntax": "none | <position-area> | [ front | center | back | span-front | span-back | span-all ]? | origin",
      "prose": null,
      "definition": {
       "initial": "none",
@@ -445,7 +447,7 @@
       "highDate": null
      },
      "example": {
-      "html": "<p>\n  Malesuada nunc vel risus commodo viverra maecenas accumsan lacus. Vel elit\n  scelerisque mauris pellentesque pulvinar pellentesque habitant morbi\n  tristique.\n</p>\n\n<p>\n  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor\n  incididunt ut labore et dolore magna aliqua. Dui nunc mattis enim ut tellus\n  elementum sagittis vitae et.\n</p>\n\n<p>\n  Malesuada nunc vel risus commodo viverra maecenas accumsan lacus. Vel elit\n  scelerisque mauris pellentesque pulvinar pellentesque habitant morbi\n  tristique. Porta lorem mollis aliquam ut porttitor. Turpis cursus in hac\n  habitasse platea dictumst quisque.\n</p>\n\n<div class=\"anchor\">⚓︎</div>\n\n<div class=\"infobox\">\n  <p>This is an information box.</p>\n</div>\n\n<p>\n  Nisi quis eleifend quam adipiscing vitae proin sagittis nisl rhoncus. In arcu\n  cursus euismod quis viverra nibh cras pulvinar. Vulputate ut pharetra sit amet\n  aliquam.\n</p>\n\n<p>\n  Malesuada nunc vel risus commodo viverra maecenas accumsan lacus. Vel elit\n  scelerisque mauris pellentesque pulvinar pellentesque habitant morbi\n  tristique. Porta lorem mollis aliquam ut porttitor. Turpis cursus in hac\n  habitasse platea dictumst quisque. Dolor sit amet consectetur adipiscing elit.\n  Ornare lectus sit amet est placerat. Nulla aliquet porttitor lacus luctus\n  accumsan.\n</p>\n\n<form>\n  <fieldset>\n    <legend>Choose position visibility</legend>\n    <div>\n      <label for=\"radio-always\">always</label>\n      <input\n        type=\"radio\"\n        id=\"radio-always\"\n        name=\"position-visibility\"\n        value=\"always\"\n        checked />\n    </div>\n    <div>\n      <label for=\"radio-anchors-visible\">anchors-visible</label>\n      <input\n        type=\"radio\"\n        id=\"radio-anchors-visible\"\n        name=\"position-visibility\"\n        value=\"anchors-visible\" />\n    </div>\n    <div>\n      <label for=\"radio-no-overflow\">no-overflow</label>\n      <input\n        type=\"radio\"\n        id=\"radio-no-overflow\"\n        name=\"position-visibility\"\n        value=\"no-overflow\" />\n    </div>\n  </fieldset>\n</form>",
+      "html": "<p>\n  Malesuada nunc vel risus commodo viverra maecenas accumsan lacus. Vel elit\n  scelerisque mauris pellentesque pulvinar pellentesque habitant morbi\n  tristique.\n</p>\n\n<p>\n  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor\n  incididunt ut labore et dolore magna aliqua. Dui nunc mattis enim ut tellus\n  elementum sagittis vitae et.\n</p>\n\n<p>\n  Malesuada nunc vel risus commodo viverra maecenas accumsan lacus. Vel elit\n  scelerisque mauris pellentesque pulvinar pellentesque habitant morbi\n  tristique. Porta lorem mollis aliquam ut porttitor. Turpis cursus in hac\n  habitasse platea dictumst quisque.\n</p>\n\n<div class=\"anchor\">⚓︎</div>\n\n<div class=\"infobox\">\n  <p>This is an information box.</p>\n</div>\n\n<p>\n  Nisi quis eleifend quam adipiscing vitae proin sagittis nisl rhoncus. In arcu\n  cursus euismod quis viverra nibh cras pulvinar. Vulputate ut pharetra sit amet\n  aliquam.\n</p>\n\n<p>\n  Malesuada nunc vel risus commodo viverra maecenas accumsan lacus. Vel elit\n  scelerisque mauris pellentesque pulvinar pellentesque habitant morbi\n  tristique. Porta lorem mollis aliquam ut porttitor. Turpis cursus in hac\n  habitasse platea dictumst quisque. Dolor sit amet consectetur adipiscing elit.\n  Ornare lectus sit amet est placerat. Nulla aliquet porttitor lacus luctus\n  accumsan.\n</p>\n\n<form>\n  <fieldset>\n    <legend>Choose position visibility</legend>\n    <div>\n      <label for=\"radio-always\">always</label>\n      <input\n        type=\"radio\"\n        id=\"radio-always\"\n        name=\"position-visibility\"\n        value=\"always\"\n        checked />\n    </div>\n    <div>\n      <label for=\"radio-anchor-visible\">anchor-visible</label>\n      <input\n        type=\"radio\"\n        id=\"radio-anchor-visible\"\n        name=\"position-visibility\"\n        value=\"anchor-visible\" />\n    </div>\n    <div>\n      <label for=\"radio-no-overflow\">no-overflow</label>\n      <input\n        type=\"radio\"\n        id=\"radio-no-overflow\"\n        name=\"position-visibility\"\n        value=\"no-overflow\" />\n    </div>\n  </fieldset>\n</form>",
       "css": "body {\n  width: 50%;\n  margin: 0 auto;\n}\n\n.anchor {\n  font-size: 1.8rem;\n  color: white;\n  text-shadow: 1px 1px 1px black;\n  background-color: hsl(240 100% 75%);\n  width: fit-content;\n  border-radius: 10px;\n  border: 1px solid black;\n  padding: 3px;\n}\n\nform {\n  position: fixed;\n  background: white;\n  bottom: 2px;\n  right: 2px;\n}\n\n.infobox {\n  color: darkblue;\n  background-color: azure;\n  border: 1px solid #dddddd;\n  padding: 10px;\n  border-radius: 10px;\n  font-size: 1rem;\n}\n\n.anchor {\n  anchor-name: --my-anchor;\n}\n\n.infobox {\n  position-anchor: --my-anchor;\n  position: fixed;\n  position-area: top span-all;\n  margin-bottom: 5px;\n  position-visibility: always;\n}",
       "js": "const infobox = document.querySelector(\".infobox\");\nconst radios = document.querySelectorAll('[name=\"position-visibility\"]');\n\nfor (const radio of radios) {\n  radio.addEventListener(\"change\", setPositionVisibility);\n}\n\nfunction setPositionVisibility(e) {\n  infobox.style.positionVisibility = e.target.value;\n}",
       "choices": null
@@ -689,7 +691,10 @@
    "series": "animation-triggers",
    "title": "Animation Triggers",
    "spec": "https://drafts.csswg.org/animation-triggers/",
-   "release": null,
+   "release": {
+    "url": "https://www.w3.org/TR/animation-triggers-1/",
+    "status": "First Public Working Draft"
+   },
    "features": [
     {
      "id": "animation-trigger",
@@ -3172,7 +3177,7 @@
      "compat": "css.properties.background-repeat",
      "mdn": {
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-repeat",
-      "summary": "The <strong><code>background-repeat</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties\">shorthand</a> property sets how background images are repeated. A background image can be repeated along the horizontal and vertical axes, or not repeated at all."
+      "summary": "The <strong><code>background-repeat</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property sets how background images are repeated. A background image can be repeated along the horizontal and vertical axes, or not repeated at all."
      },
      "status": {
       "deprecated": false,
@@ -3296,10 +3301,7 @@
      "descriptors": [],
      "for": [],
      "compat": "css.properties.background-repeat-x",
-     "mdn": {
-      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-repeat-x",
-      "summary": "The <strong><code>background-repeat-x</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property sets how background images are repeated, or not, along the horizontal axis."
-     },
+     "mdn": null,
      "status": {
       "deprecated": false,
       "experimental": true,
@@ -3314,17 +3316,7 @@
       "safari_ios": "4.2, removed in 15"
      },
      "baseline": null,
-     "example": {
-      "html": "<section id=\"default-example\">\n  <div id=\"example-element\"></div>\n</section>",
-      "css": "#example-element {\n  background: #cccccc url(\"https://developer.mozilla.org/shared-assets/images/examples/moon.jpg\") no-repeat\n    center / 120px;\n  min-width: 100%;\n  min-height: 100%;\n}",
-      "js": null,
-      "choices": [
-       "background-repeat-x: repeat;",
-       "background-repeat-x: space;",
-       "background-repeat-x: round;",
-       "background-repeat-x: no-repeat;"
-      ]
-     },
+     "example": null,
      "modern": []
     },
     {
@@ -3349,10 +3341,7 @@
      "descriptors": [],
      "for": [],
      "compat": "css.properties.background-repeat-y",
-     "mdn": {
-      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/background-repeat-y",
-      "summary": "The <strong><code>background-repeat-y</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property sets how background images are repeated, or not, along the vertical axis."
-     },
+     "mdn": null,
      "status": {
       "deprecated": false,
       "experimental": true,
@@ -3367,17 +3356,7 @@
       "safari_ios": "4.2, removed in 15"
      },
      "baseline": null,
-     "example": {
-      "html": "<section id=\"default-example\">\n  <div id=\"example-element\"></div>\n</section>",
-      "css": "#example-element {\n  background: #cccccc url(\"https://developer.mozilla.org/shared-assets/images/examples/moon.jpg\") center /\n    120px;\n  min-width: 100%;\n  min-height: 100%;\n}",
-      "js": null,
-      "choices": [
-       "background-repeat-y: repeat;",
-       "background-repeat-y: space;",
-       "background-repeat-y: round;",
-       "background-repeat-y: no-repeat;"
-      ]
-     },
+     "example": null,
      "modern": []
     },
     {
@@ -4413,14 +4392,14 @@
      "kind": "property",
      "spec": "https://drafts.csswg.org/css-ui-4/#propdef-outline-offset",
      "extended": [],
-     "syntax": "<length>",
+     "syntax": "<length> | inset",
      "prose": null,
      "definition": {
       "initial": "0",
       "appliesTo": "all elements",
       "inherited": "no",
       "percentages": "N/A",
-      "computedValue": "absolute length",
+      "computedValue": "absolute length or inset keyword.",
       "canonicalOrder": "per grammar",
       "animationType": "by computed value"
      },
@@ -4676,7 +4655,7 @@
       "chrome": "54",
       "edge": "79",
       "firefox": "69",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "54",
       "safari_ios": "3 (-webkit- prefix)"
      },
@@ -5153,14 +5132,21 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.border-block-end-radius",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
+     "support": {
+      "chrome": "No",
+      "edge": "No",
+      "firefox": "No",
+      "safari": "Preview",
+      "chrome_android": "No",
+      "safari_ios": "No"
+     },
      "baseline": null,
      "example": null,
      "modern": []
@@ -5458,14 +5444,21 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.border-block-start-radius",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
+     "support": {
+      "chrome": "No",
+      "edge": "No",
+      "firefox": "No",
+      "safari": "Preview",
+      "chrome_android": "No",
+      "safari_ios": "No"
+     },
      "baseline": null,
      "example": null,
      "modern": []
@@ -5943,14 +5936,21 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.border-bottom-radius",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
+     "support": {
+      "chrome": "No",
+      "edge": "No",
+      "firefox": "No",
+      "safari": "Preview",
+      "chrome_android": "No",
+      "safari_ios": "No"
+     },
      "baseline": null,
      "example": null,
      "modern": []
@@ -7037,14 +7037,21 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.border-inline-end-radius",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
+     "support": {
+      "chrome": "No",
+      "edge": "No",
+      "firefox": "No",
+      "safari": "Preview",
+      "chrome_android": "No",
+      "safari_ios": "No"
+     },
      "baseline": null,
      "example": null,
      "modern": []
@@ -7338,14 +7345,21 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.border-inline-start-radius",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
+     "support": {
+      "chrome": "No",
+      "edge": "No",
+      "firefox": "No",
+      "safari": "Preview",
+      "chrome_android": "No",
+      "safari_ios": "No"
+     },
      "baseline": null,
      "example": null,
      "modern": []
@@ -7763,14 +7777,21 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.border-left-radius",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
+     "support": {
+      "chrome": "No",
+      "edge": "No",
+      "firefox": "No",
+      "safari": "Preview",
+      "chrome_android": "No",
+      "safari_ios": "No"
+     },
      "baseline": null,
      "example": null,
      "modern": []
@@ -8171,14 +8192,21 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.border-right-radius",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
+     "support": {
+      "chrome": "No",
+      "edge": "No",
+      "firefox": "No",
+      "safari": "Preview",
+      "chrome_android": "No",
+      "safari_ios": "No"
+     },
      "baseline": null,
      "example": null,
      "modern": []
@@ -8775,14 +8803,21 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.border-top-radius",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
+     "support": {
+      "chrome": "No",
+      "edge": "No",
+      "firefox": "No",
+      "safari": "Preview",
+      "chrome_android": "No",
+      "safari_ios": "No"
+     },
      "baseline": null,
      "example": null,
      "modern": []
@@ -9282,15 +9317,27 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.corner",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
-     "baseline": null,
+     "support": {
+      "chrome": "160",
+      "edge": "160",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "160",
+      "safari_ios": "No"
+     },
+     "baseline": {
+      "feature": "corner",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -9318,15 +9365,27 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.corner-block-end",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
-     "baseline": null,
+     "support": {
+      "chrome": "160",
+      "edge": "160",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "160",
+      "safari_ios": "No"
+     },
+     "baseline": {
+      "feature": "corner",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -9361,16 +9420,16 @@
      },
      "status": {
       "deprecated": false,
-      "experimental": true,
+      "experimental": false,
       "standardTrack": true
      },
      "support": {
       "chrome": "139",
       "edge": "139",
       "firefox": "Preview",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "139",
-      "safari_ios": "No"
+      "safari_ios": "27.3"
      },
      "baseline": {
       "feature": "corner-shape",
@@ -9412,15 +9471,27 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.corner-block-start",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
-     "baseline": null,
+     "support": {
+      "chrome": "160",
+      "edge": "160",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "160",
+      "safari_ios": "No"
+     },
+     "baseline": {
+      "feature": "corner",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -9455,16 +9526,16 @@
      },
      "status": {
       "deprecated": false,
-      "experimental": true,
+      "experimental": false,
       "standardTrack": true
      },
      "support": {
       "chrome": "139",
       "edge": "139",
       "firefox": "Preview",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "139",
-      "safari_ios": "No"
+      "safari_ios": "27.3"
      },
      "baseline": {
       "feature": "corner-shape",
@@ -9506,15 +9577,27 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.corner-bottom",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
-     "baseline": null,
+     "support": {
+      "chrome": "160",
+      "edge": "160",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "160",
+      "safari_ios": "No"
+     },
+     "baseline": {
+      "feature": "corner",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -9542,15 +9625,27 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.corner-bottom-left",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
-     "baseline": null,
+     "support": {
+      "chrome": "160",
+      "edge": "160",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "160",
+      "safari_ios": "No"
+     },
+     "baseline": {
+      "feature": "corner",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -9582,16 +9677,16 @@
      },
      "status": {
       "deprecated": false,
-      "experimental": true,
+      "experimental": false,
       "standardTrack": true
      },
      "support": {
       "chrome": "139",
       "edge": "139",
       "firefox": "Preview",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "139",
-      "safari_ios": "No"
+      "safari_ios": "27.3"
      },
      "baseline": {
       "feature": "corner-shape",
@@ -9633,15 +9728,27 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.corner-bottom-right",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
-     "baseline": null,
+     "support": {
+      "chrome": "160",
+      "edge": "160",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "160",
+      "safari_ios": "No"
+     },
+     "baseline": {
+      "feature": "corner",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -9673,16 +9780,16 @@
      },
      "status": {
       "deprecated": false,
-      "experimental": true,
+      "experimental": false,
       "standardTrack": true
      },
      "support": {
       "chrome": "139",
       "edge": "139",
       "firefox": "Preview",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "139",
-      "safari_ios": "No"
+      "safari_ios": "27.3"
      },
      "baseline": {
       "feature": "corner-shape",
@@ -9731,16 +9838,16 @@
      },
      "status": {
       "deprecated": false,
-      "experimental": true,
+      "experimental": false,
       "standardTrack": true
      },
      "support": {
       "chrome": "139",
       "edge": "139",
       "firefox": "Preview",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "139",
-      "safari_ios": "No"
+      "safari_ios": "27.3"
      },
      "baseline": {
       "feature": "corner-shape",
@@ -9782,15 +9889,27 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.corner-end-end",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
-     "baseline": null,
+     "support": {
+      "chrome": "160",
+      "edge": "160",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "160",
+      "safari_ios": "No"
+     },
+     "baseline": {
+      "feature": "corner",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -9822,16 +9941,16 @@
      },
      "status": {
       "deprecated": false,
-      "experimental": true,
+      "experimental": false,
       "standardTrack": true
      },
      "support": {
       "chrome": "139",
       "edge": "139",
       "firefox": "Preview",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "139",
-      "safari_ios": "No"
+      "safari_ios": "27.3"
      },
      "baseline": {
       "feature": "corner-shape",
@@ -9873,15 +9992,27 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.corner-end-start",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
-     "baseline": null,
+     "support": {
+      "chrome": "160",
+      "edge": "160",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "160",
+      "safari_ios": "No"
+     },
+     "baseline": {
+      "feature": "corner",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -9913,16 +10044,16 @@
      },
      "status": {
       "deprecated": false,
-      "experimental": true,
+      "experimental": false,
       "standardTrack": true
      },
      "support": {
       "chrome": "139",
       "edge": "139",
       "firefox": "Preview",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "139",
-      "safari_ios": "No"
+      "safari_ios": "27.3"
      },
      "baseline": {
       "feature": "corner-shape",
@@ -9964,15 +10095,27 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.corner-inline-end",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
-     "baseline": null,
+     "support": {
+      "chrome": "160",
+      "edge": "160",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "160",
+      "safari_ios": "No"
+     },
+     "baseline": {
+      "feature": "corner",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -10007,16 +10150,16 @@
      },
      "status": {
       "deprecated": false,
-      "experimental": true,
+      "experimental": false,
       "standardTrack": true
      },
      "support": {
       "chrome": "139",
       "edge": "139",
       "firefox": "Preview",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "139",
-      "safari_ios": "No"
+      "safari_ios": "27.3"
      },
      "baseline": {
       "feature": "corner-shape",
@@ -10058,15 +10201,27 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.corner-inline-start",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
-     "baseline": null,
+     "support": {
+      "chrome": "160",
+      "edge": "160",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "160",
+      "safari_ios": "No"
+     },
+     "baseline": {
+      "feature": "corner",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -10101,16 +10256,16 @@
      },
      "status": {
       "deprecated": false,
-      "experimental": true,
+      "experimental": false,
       "standardTrack": true
      },
      "support": {
       "chrome": "139",
       "edge": "139",
       "firefox": "Preview",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "139",
-      "safari_ios": "No"
+      "safari_ios": "27.3"
      },
      "baseline": {
       "feature": "corner-shape",
@@ -10152,15 +10307,27 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.corner-left",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
-     "baseline": null,
+     "support": {
+      "chrome": "160",
+      "edge": "160",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "160",
+      "safari_ios": "No"
+     },
+     "baseline": {
+      "feature": "corner",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -10195,16 +10362,16 @@
      },
      "status": {
       "deprecated": false,
-      "experimental": true,
+      "experimental": false,
       "standardTrack": true
      },
      "support": {
       "chrome": "139",
       "edge": "139",
       "firefox": "Preview",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "139",
-      "safari_ios": "No"
+      "safari_ios": "27.3"
      },
      "baseline": {
       "feature": "corner-shape",
@@ -10246,15 +10413,27 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.corner-right",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
-     "baseline": null,
+     "support": {
+      "chrome": "160",
+      "edge": "160",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "160",
+      "safari_ios": "No"
+     },
+     "baseline": {
+      "feature": "corner",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -10289,16 +10468,16 @@
      },
      "status": {
       "deprecated": false,
-      "experimental": true,
+      "experimental": false,
       "standardTrack": true
      },
      "support": {
       "chrome": "139",
       "edge": "139",
       "firefox": "Preview",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "139",
-      "safari_ios": "No"
+      "safari_ios": "27.3"
      },
      "baseline": {
       "feature": "corner-shape",
@@ -10349,16 +10528,16 @@
      },
      "status": {
       "deprecated": false,
-      "experimental": true,
+      "experimental": false,
       "standardTrack": true
      },
      "support": {
       "chrome": "139",
       "edge": "139",
       "firefox": "Preview",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "139",
-      "safari_ios": "No"
+      "safari_ios": "27.3"
      },
      "baseline": {
       "feature": "corner-shape",
@@ -10400,15 +10579,27 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.corner-start-end",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
-     "baseline": null,
+     "support": {
+      "chrome": "160",
+      "edge": "160",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "160",
+      "safari_ios": "No"
+     },
+     "baseline": {
+      "feature": "corner",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -10440,16 +10631,16 @@
      },
      "status": {
       "deprecated": false,
-      "experimental": true,
+      "experimental": false,
       "standardTrack": true
      },
      "support": {
       "chrome": "139",
       "edge": "139",
       "firefox": "Preview",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "139",
-      "safari_ios": "No"
+      "safari_ios": "27.3"
      },
      "baseline": {
       "feature": "corner-shape",
@@ -10491,15 +10682,27 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.corner-start-start",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
-     "baseline": null,
+     "support": {
+      "chrome": "160",
+      "edge": "160",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "160",
+      "safari_ios": "No"
+     },
+     "baseline": {
+      "feature": "corner",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -10531,16 +10734,16 @@
      },
      "status": {
       "deprecated": false,
-      "experimental": true,
+      "experimental": false,
       "standardTrack": true
      },
      "support": {
       "chrome": "139",
       "edge": "139",
       "firefox": "Preview",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "139",
-      "safari_ios": "No"
+      "safari_ios": "27.3"
      },
      "baseline": {
       "feature": "corner-shape",
@@ -10582,15 +10785,27 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.corner-top",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
-     "baseline": null,
+     "support": {
+      "chrome": "160",
+      "edge": "160",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "160",
+      "safari_ios": "No"
+     },
+     "baseline": {
+      "feature": "corner",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -10618,15 +10833,27 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.corner-top-left",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
-     "baseline": null,
+     "support": {
+      "chrome": "160",
+      "edge": "160",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "160",
+      "safari_ios": "No"
+     },
+     "baseline": {
+      "feature": "corner",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -10658,16 +10885,16 @@
      },
      "status": {
       "deprecated": false,
-      "experimental": true,
+      "experimental": false,
       "standardTrack": true
      },
      "support": {
       "chrome": "139",
       "edge": "139",
       "firefox": "Preview",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "139",
-      "safari_ios": "No"
+      "safari_ios": "27.3"
      },
      "baseline": {
       "feature": "corner-shape",
@@ -10709,15 +10936,27 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.properties.corner-top-right",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
-     "baseline": null,
+     "support": {
+      "chrome": "160",
+      "edge": "160",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "160",
+      "safari_ios": "No"
+     },
+     "baseline": {
+      "feature": "corner",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -10749,16 +10988,16 @@
      },
      "status": {
       "deprecated": false,
-      "experimental": true,
+      "experimental": false,
       "standardTrack": true
      },
      "support": {
       "chrome": "139",
       "edge": "139",
       "firefox": "Preview",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "139",
-      "safari_ios": "No"
+      "safari_ios": "27.3"
      },
      "baseline": {
       "feature": "corner-shape",
@@ -10807,16 +11046,16 @@
      },
      "status": {
       "deprecated": false,
-      "experimental": true,
+      "experimental": false,
       "standardTrack": true
      },
      "support": {
       "chrome": "139",
       "edge": "139",
       "firefox": "Preview",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "139",
-      "safari_ios": "No"
+      "safari_ios": "27.3"
      },
      "baseline": {
       "feature": "corner-shape",
@@ -11087,6 +11326,7 @@
       ]
      },
      "modern": [
+      "flow-start-flow-end",
       "align-content-block"
      ]
     },
@@ -11095,8 +11335,10 @@
      "name": "align-items",
      "kind": "property",
      "spec": "https://drafts.csswg.org/css-align-3/#propdef-align-items",
-     "extended": [],
-     "syntax": "normal | stretch | <baseline-position> | <overflow-position>? <self-position>",
+     "extended": [
+      "https://drafts.csswg.org/css-spatial-1/"
+     ],
+     "syntax": "normal | stretch | <baseline-position> | <overflow-position>? <self-position> | anchor-origin",
      "prose": null,
      "definition": {
       "initial": "normal",
@@ -11147,6 +11389,7 @@
       ]
      },
      "modern": [
+      "flow-start-flow-end",
       "anchor-positioning"
      ]
     },
@@ -11156,9 +11399,10 @@
      "kind": "property",
      "spec": "https://drafts.csswg.org/css-align-3/#propdef-align-self",
      "extended": [
+      "https://drafts.csswg.org/css-spatial-1/",
       "https://drafts.csswg.org/css-anchor-position-1/#propdef-align-self"
      ],
-     "syntax": "auto | <overflow-position>? [ normal | <self-position> ]| stretch | <baseline-position> | anchor-center",
+     "syntax": "auto | <overflow-position>? [ normal | <self-position> ]| stretch | <baseline-position> | anchor-origin | anchor-center",
      "prose": null,
      "definition": {
       "initial": "auto",
@@ -11209,6 +11453,7 @@
       ]
      },
      "modern": [
+      "flow-start-flow-end",
       "anchor-positioning"
      ]
     },
@@ -11269,15 +11514,19 @@
        "justify-content: space-evenly;"
       ]
      },
-     "modern": []
+     "modern": [
+      "flow-start-flow-end"
+     ]
     },
     {
      "id": "justify-items",
      "name": "justify-items",
      "kind": "property",
      "spec": "https://drafts.csswg.org/css-align-3/#propdef-justify-items",
-     "extended": [],
-     "syntax": "normal | stretch | <baseline-position> | <overflow-position>? [ <self-position> | left | right ] | legacy | legacy && [ left | right | center ]",
+     "extended": [
+      "https://drafts.csswg.org/css-spatial-1/"
+     ],
+     "syntax": "normal | stretch | <baseline-position> | <overflow-position>? [ <self-position> | left | right ] | legacy | legacy && [ left | right | center ] | anchor-origin",
      "prose": null,
      "definition": {
       "initial": "legacy",
@@ -11328,6 +11577,7 @@
       ]
      },
      "modern": [
+      "flow-start-flow-end",
       "anchor-positioning",
       "justify-self-block"
      ]
@@ -11338,9 +11588,10 @@
      "kind": "property",
      "spec": "https://drafts.csswg.org/css-align-3/#propdef-justify-self",
      "extended": [
+      "https://drafts.csswg.org/css-spatial-1/",
       "https://drafts.csswg.org/css-anchor-position-1/#propdef-justify-self"
      ],
-     "syntax": "auto | <overflow-position>? [ normal | <self-position> | left | right ] | stretch | <baseline-position> | anchor-center",
+     "syntax": "auto | <overflow-position>? [ normal | <self-position> | left | right ] | stretch | <baseline-position> | anchor-origin | anchor-center",
      "prose": null,
      "definition": {
       "initial": "auto",
@@ -11391,6 +11642,7 @@
       ]
      },
      "modern": [
+      "flow-start-flow-end",
       "anchor-positioning",
       "justify-self-block"
      ]
@@ -11455,15 +11707,19 @@
        "place-content: end;"
       ]
      },
-     "modern": []
+     "modern": [
+      "flow-start-flow-end"
+     ]
     },
     {
      "id": "place-items",
      "name": "place-items",
      "kind": "property",
      "spec": "https://drafts.csswg.org/css-align-3/#propdef-place-items",
-     "extended": [],
-     "syntax": "<'align-items'> <'justify-items'>?",
+     "extended": [
+      "https://drafts.csswg.org/css-spatial-1/"
+     ],
+     "syntax": "<'align-items'> <'justify-items'>? | <'align-items'> <'justify-items'>? / <'z-align-items'>",
      "prose": null,
      "definition": {
       "initial": "see individual properties",
@@ -11517,6 +11773,7 @@
       ]
      },
      "modern": [
+      "flow-start-flow-end",
       "anchor-positioning"
      ]
     },
@@ -11525,8 +11782,10 @@
      "name": "place-self",
      "kind": "property",
      "spec": "https://drafts.csswg.org/css-align-3/#propdef-place-self",
-     "extended": [],
-     "syntax": "<'align-self'> <'justify-self'>?",
+     "extended": [
+      "https://drafts.csswg.org/css-spatial-1/"
+     ],
+     "syntax": "<'align-self'> <'justify-self'>? | <'align-self'> <'justify-self'>? / <'z-align-self'>",
      "prose": null,
      "definition": {
       "initial": "auto",
@@ -11580,6 +11839,7 @@
       ]
      },
      "modern": [
+      "flow-start-flow-end",
       "anchor-positioning"
      ]
     },
@@ -11599,7 +11859,7 @@
      "compat": null,
      "mdn": {
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/baseline-position",
-      "summary": "The <strong><code>&lt;baseline-position&gt;</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Glossary/enumerated\">enumerated</a> value type represents the <code>baseline</code> keyword values and <code>first</code> and <code>last</code> modifiers, used for the <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/align-content\"><code>align-content</code></a>, <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/align-items\"><code>align-items</code></a>, <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/align-self\"><code>align-self</code></a>, <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/justify-items\"><code>justify-items</code></a> and <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/justify-self\"><code>justify-self</code></a> properties as well as the <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/place-content\"><code>place-content</code></a>, <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/place-items\"><code>place-items</code></a>, and <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/place-self\"><code>place-self</code></a> shorthand properties."
+      "summary": "The <strong><code>&lt;baseline-position&gt;</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Glossary/enumerated\">enumerated</a> value type represents a <code>baseline</code> alignment with the <code>first</code> or <code>last</code> modifier."
      },
      "status": {
       "deprecated": false,
@@ -12073,7 +12333,7 @@
      "compat": "css.properties.margin-trim",
      "mdn": {
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/margin-trim",
-      "summary": "The <code>margin-trim</code> property allows the container to trim the margins of its children where they adjoin the container's edges."
+      "summary": "The <strong><code>margin-trim</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property allows a container to trim the block-axis margins of its children where they adjoin the container's edges."
      },
      "status": {
       "deprecated": false,
@@ -12083,7 +12343,7 @@
      "support": {
       "chrome": "155",
       "edge": "155",
-      "firefox": "No",
+      "firefox": "Preview",
       "safari": "16.4",
       "chrome_android": "155",
       "safari_ios": "16.4"
@@ -12094,7 +12354,17 @@
       "lowDate": null,
       "highDate": null
      },
-     "example": null,
+     "example": {
+      "html": "<div class=\"example-wrapper\" id=\"example-element\">\n  <p>Paragraph 1</p>\n  <p>Paragraph 2</p>\n  <p>Paragraph 3</p>\n</div>",
+      "css": ".example-wrapper {\n  border: 2px solid tomato;\n  margin: 0;\n  padding: 0;\n}\n\np {\n  color: white;\n  background-color: slategrey;\n  padding: 0.5rem;\n  margin: 1rem;\n}",
+      "js": null,
+      "choices": [
+       "margin-trim: none;",
+       "margin-trim: block;",
+       "margin-trim: block-start;",
+       "margin-trim: block-end;"
+      ]
+     },
      "modern": [
       "margin-trim"
      ]
@@ -13107,6 +13377,61 @@
      ]
     },
     {
+     "id": "interpolate-size",
+     "name": "interpolate-size",
+     "kind": "property",
+     "spec": "https://drafts.csswg.org/css-sizing-4/#propdef-interpolate-size",
+     "extended": [],
+     "syntax": "numeric-only | allow-keywords",
+     "prose": null,
+     "definition": {
+      "initial": "numeric-only",
+      "appliesTo": "all elements",
+      "inherited": "yes",
+      "percentages": "n/a",
+      "computedValue": "as specified",
+      "canonicalOrder": "per grammar",
+      "animationType": "not animatable"
+     },
+     "longhands": [],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": "css.properties.interpolate-size",
+     "mdn": {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/interpolate-size",
+      "summary": "The <strong><code>interpolate-size</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property allows you to enable <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations\">animations</a> and <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions\">transitions</a> between a <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length-percentage\"><code>&lt;length-percentage&gt;</code></a> value and an <a href=\"https://developer.mozilla.org/en-US/docs/Glossary/intrinsic_size\">intrinsic size</a>, <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/fit-content\"><code>fit-content</code></a>, or <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/max-content\"><code>max-content</code></a>."
+     },
+     "status": {
+      "deprecated": false,
+      "experimental": true,
+      "standardTrack": true
+     },
+     "support": {
+      "chrome": "129",
+      "edge": "129",
+      "firefox": "No",
+      "safari": "Preview",
+      "chrome_android": "129",
+      "safari_ios": "No"
+     },
+     "baseline": {
+      "feature": "interpolate-size",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
+     "example": {
+      "html": "<section tabindex=\"0\">\n  <header>\n    <h2>Tanuki</h2>\n  </header>\n  <main>\n    <p>Tanuki is the silent phantom of MDN.</p>\n    <ul>\n      <li><strong>Height</strong>: 3.03m</li>\n      <li><strong>Weight</strong>: 160kg</li>\n      <li><strong>Tech Fu</strong>: 7</li>\n      <li><strong>Bad Jokes</strong>: 9</li>\n    </ul>\n  </main>\n</section>",
+      "css": "* {\n  box-sizing: border-box;\n}\n\nsection {\n  font-family: \"Helvetica\", \"Arial\", sans-serif;\n  width: 175px;\n  border-radius: 5px;\n  background: #eeeeee;\n  box-shadow:\n    inset 1px 1px 4px rgb(255 255 255 / 0.5),\n    inset -1px -1px 4px rgb(0 0 0 / 0.5);\n}\n\nheader {\n  padding: 0.7rem;\n  border-bottom: 2px solid #cccccc;\n}\n\nmain {\n  padding: 10px;\n}\n\nh2 {\n  margin: 0;\n  font-weight: normal;\n  font-size: 1.1rem;\n  text-align: center;\n  letter-spacing: 1px;\n}\n\np,\nli {\n  font-size: 0.8rem;\n  line-height: 1.5;\n}\n\np {\n  margin-top: 0;\n}\n\n:root {\n  interpolate-size: allow-keywords;\n}\n\nsection {\n  height: 2.5rem;\n  overflow: hidden;\n  transition: height ease 1s;\n}\n\nsection:hover,\nsection:focus {\n  height: max-content;\n}",
+      "js": null,
+      "choices": null
+     },
+     "modern": [
+      "interpolate-size"
+     ]
+    },
+    {
      "id": "max-block-size",
      "name": "max-block-size",
      "kind": "property",
@@ -13829,6 +14154,53 @@
      "modern": [
       "anchor-positioning",
       "stretch"
+     ]
+    },
+    {
+     "id": "fn-calc-size",
+     "name": "calc-size()",
+     "kind": "function",
+     "spec": "https://drafts.csswg.org/css-sizing-4/#funcdef-calc-size",
+     "extended": [],
+     "syntax": "calc-size( <calc-size-basis>, <calc-sum> )",
+     "prose": "The calc-size() function allows math and transition/animation to be performed on these sizes in a safe, well-defined way. Its syntax is as follows:",
+     "definition": null,
+     "longhands": [],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": "css.types.calc-size",
+     "mdn": {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/calc-size",
+      "summary": "The <strong><code>calc-size()</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Functions\">function</a> allows you to perform calculations on <a href=\"https://developer.mozilla.org/en-US/docs/Glossary/intrinsic_size\">intrinsic size</a> values such as <code>auto</code>, <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/fit-content\"><code>fit-content</code></a>, and <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/max-content\"><code>max-content</code></a>; this is not supported by the regular <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/calc\"><code>calc()</code></a> function."
+     },
+     "status": {
+      "deprecated": false,
+      "experimental": true,
+      "standardTrack": true
+     },
+     "support": {
+      "chrome": "129",
+      "edge": "129",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "129",
+      "safari_ios": "No"
+     },
+     "baseline": {
+      "feature": "calc-size",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
+     "example": {
+      "html": "<section>\n  <h2>Favorite quote</h2>\n\n  <p>\n    Fashion is something so ugly it has to be changed every fifteen minutes.\n  </p>\n</section>",
+      "css": "* {\n  box-sizing: border-box;\n}\n\nsection {\n  font-family: \"Helvetica\", \"Arial\", sans-serif;\n  border: 1px solid black;\n}\n\nh2 {\n  margin: 0;\n  font-weight: normal;\n  font-size: 1.1rem;\n  text-align: center;\n  letter-spacing: 1px;\n}\n\np {\n  font-size: 0.8rem;\n}\n\nsection {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: center;\n\n  width: calc-size(fit-content, size + 6rem);\n  height: calc-size(auto, size * 2);\n}",
+      "js": null,
+      "choices": null
+     },
+     "modern": [
+      "calc-size"
      ]
     }
    ]
@@ -14585,7 +14957,7 @@
      "compat": null,
      "mdn": {
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/generic-family",
-      "summary": "The <strong><code>&lt;generic-family&gt;</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Data_types\">data type</a> represents the keyword values for generic font families used in the <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font\"><code>font</code></a> shorthand and <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-palette-values/font-family\"><code>font-family</code></a> longhand properties. The <code>&lt;generic-family&gt;</code> represents one or more locally-installed fonts belonging to that category of fonts."
+      "summary": "The <strong><code>&lt;generic-family&gt;</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Data_types\">data type</a> represents the keyword values for generic font families used in the <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font\"><code>font</code></a> shorthand and <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face/font-family\"><code>font-family</code></a> longhand properties. The <code>&lt;generic-family&gt;</code> represents one or more locally-installed fonts belonging to that category of fonts."
      },
      "status": {
       "deprecated": false,
@@ -15131,7 +15503,12 @@
       "chrome_android": "18",
       "safari_ios": "2"
      },
-     "baseline": null,
+     "baseline": {
+      "feature": "hsl",
+      "status": "high",
+      "lowDate": "2020-01-15",
+      "highDate": "2022-07-15"
+     },
      "example": null,
      "modern": []
     },
@@ -15316,9 +15693,9 @@
      },
      "baseline": {
       "feature": "light-dark",
-      "status": "low",
+      "status": "high",
       "lowDate": "2024-05-13",
-      "highDate": null
+      "highDate": "2026-11-13"
      },
      "example": {
       "html": "<h1><code>light-dark()</code> CSS function</h1>\n<section>\n  <h2>Automatic</h2>\n  <p>This section will react to the users system or user agent setting.</p>\n</section>\n<section class=\"light\">\n  <h2>Light</h2>\n  <p>\n    This section will be light due to the <code>color-scheme: light;</code>.\n  </p>\n</section>\n<section class=\"dark\">\n  <h2>Dark</h2>\n  <p>This section will be dark due to the <code>color-scheme: dark;</code>.</p>\n</section>",
@@ -15574,30 +15951,18 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": "css.types.color.color-mix",
+     "compat": "css.types.color.color-interpolation-method",
      "mdn": {
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color-interpolation-method",
-      "summary": "The <strong><code>&lt;color-interpolation-method&gt;</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Data_types\">data type</a> represents the <a href=\"https://developer.mozilla.org/en-US/docs/Glossary/Color_space\">color space</a> used for interpolation between <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value\"><code>&lt;color&gt;</code></a> values. It can be used to override the default interpolation color space for color-related functional notations such as <code>color-mix()</code> and <code>linear-gradient()</code>."
+      "summary": "The <strong><code>&lt;color-interpolation-method&gt;</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Data_types\">data type</a> represents the <a href=\"https://developer.mozilla.org/en-US/docs/Glossary/Color_space\">color space</a> used for interpolation between <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value\"><code>&lt;color&gt;</code></a> values."
      },
      "status": {
       "deprecated": false,
       "experimental": false,
       "standardTrack": true
      },
-     "support": {
-      "chrome": "111",
-      "edge": "111",
-      "firefox": "113",
-      "safari": "16.2",
-      "chrome_android": "111",
-      "safari_ios": "16.2"
-     },
-     "baseline": {
-      "feature": "color-mix",
-      "status": "high",
-      "lowDate": "2023-05-09",
-      "highDate": "2025-11-09"
-     },
+     "support": null,
+     "baseline": null,
      "example": {
       "html": "<div>sRGB:</div>\n<div class=\"gradient srgb\"></div>\n<div>Oklab:</div>\n<div class=\"gradient oklab\"></div>\n<div>Oklch (with <code>longer hue</code>):</div>\n<div class=\"gradient oklch-longer\"></div>",
       "css": ".gradient {\n  height: 50px;\n  width: 100%;\n}\n.srgb {\n  background-image: linear-gradient(in srgb to right, blue, red);\n}\n.oklab {\n  background-image: linear-gradient(in oklab to right, blue, red);\n}\n.oklch-longer {\n  background-image: linear-gradient(in oklch longer hue to right, blue, red);\n}",
@@ -15712,7 +16077,7 @@
      "compat": "css.types.gradient.conic-gradient.hue_interpolation_method",
      "mdn": {
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/hue-interpolation-method",
-      "summary": "The <strong><code>&lt;hue-interpolation-method&gt;</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Data_types\">data type</a> represents the algorithm used for interpolation between <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/hue\"><code>hue</code></a> values. The interpolation method specifies how to find a midpoint between two hue values based on a color wheel. It is used as a component of the <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color-interpolation-method\"><code>&lt;color-interpolation-method&gt;</code></a> data type."
+      "summary": "The <strong><code>&lt;hue-interpolation-method&gt;</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Data_types\">data type</a> represents the algorithm used for interpolation between <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/hue\"><code>hue</code></a> values."
      },
      "status": {
       "deprecated": false,
@@ -16353,7 +16718,7 @@
      "kind": "property",
      "spec": "https://compat.spec.whatwg.org/#propdef--webkit-align-items",
      "extended": [],
-     "syntax": "normal | stretch | <baseline-position> | <overflow-position>? <self-position>",
+     "syntax": "normal | stretch | <baseline-position> | <overflow-position>? <self-position> | anchor-origin",
      "prose": null,
      "definition": null,
      "longhands": [],
@@ -16378,7 +16743,7 @@
      "kind": "property",
      "spec": "https://compat.spec.whatwg.org/#propdef--webkit-align-self",
      "extended": [],
-     "syntax": "auto | <overflow-position>? [ normal | <self-position> ]| stretch | <baseline-position>",
+     "syntax": "auto | <overflow-position>? [ normal | <self-position> ]| stretch | <baseline-position> | anchor-origin | anchor-center",
      "prose": null,
      "definition": null,
      "longhands": [],
@@ -17749,7 +18114,7 @@
       "appliesTo": "all elements",
       "inherited": "yes",
       "percentages": "N/A",
-      "computedValue": "an RGBA color",
+      "computedValue": "computed color",
       "canonicalOrder": "per grammar",
       "animationType": "by computed value type"
      },
@@ -17760,7 +18125,7 @@
      "compat": "css.properties.-webkit-text-fill-color",
      "mdn": {
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/-webkit-text-fill-color",
-      "summary": "The <strong><code>-webkit-text-fill-color</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property specifies the fill <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value\">color</a> of characters of text. If this property is not set, the value of the <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color\"><code>color</code></a> property is used."
+      "summary": "The <strong><code>-webkit-text-fill-color</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property specifies the fill <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value\">color</a> of characters of text. If this property is not set, the value of the <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/color\"><code>color</code></a> property is used."
      },
      "status": {
       "deprecated": false,
@@ -17883,7 +18248,7 @@
       "appliesTo": "all elements",
       "inherited": "yes",
       "percentages": "N/A",
-      "computedValue": "an RGBA color",
+      "computedValue": "computed color",
       "canonicalOrder": "per grammar",
       "animationType": "by computed value type"
      },
@@ -17894,7 +18259,7 @@
      "compat": "css.properties.-webkit-text-stroke-color",
      "mdn": {
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/-webkit-text-stroke-color",
-      "summary": "The <strong><code>-webkit-text-stroke-color</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property specifies the stroke <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value\">color</a> of characters of text. If this property is not set, the value of the <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color\"><code>color</code></a> property is used."
+      "summary": "The <strong><code>-webkit-text-stroke-color</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property specifies the stroke <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value\">color</a> of characters of text. If this property is not set, the value of the <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/color\"><code>color</code></a> property is used."
      },
      "status": {
       "deprecated": false,
@@ -18242,6 +18607,31 @@
      "spec": "https://compat.spec.whatwg.org/#at-ruledef--webkit-keyframes",
      "extended": [],
      "syntax": null,
+     "prose": null,
+     "definition": null,
+     "longhands": [],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": null,
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": false,
+      "standardTrack": true
+     },
+     "support": null,
+     "baseline": null,
+     "example": null,
+     "modern": []
+    },
+    {
+     "id": "sel-pseudo-element-webkit-input-placeholder",
+     "name": "::-webkit-input-placeholder",
+     "kind": "selector",
+     "spec": "https://compat.spec.whatwg.org/#selectordef--webkit-input-placeholder",
+     "extended": [],
+     "syntax": "::-webkit-input-placeholder",
      "prose": null,
      "definition": null,
      "longhands": [],
@@ -18674,7 +19064,7 @@
      "kind": "at-rule",
      "spec": "https://drafts.csswg.org/css-conditional-5/#at-ruledef-container",
      "extended": [],
-     "syntax": "@container <container-condition># { <rule-list> }",
+     "syntax": "@container <container-query-list> { <rule-list> }",
      "prose": "The @container rule is a conditional group rule whose condition contains a container query, which is a boolean combination of container size queries and/or container style queries. Style declarations within the @container rule are filtered by its condition to only match when the container query is true for their element’s query container.",
      "definition": null,
      "longhands": [],
@@ -18921,6 +19311,12 @@
        "syntax": "none | active"
       },
       {
+       "name": "front-limit",
+       "href": "https://drafts.csswg.org/css-spatial-1/#descdef-media-front-limit",
+       "initial": null,
+       "syntax": "<length [0,∞]>"
+      },
+      {
        "name": "grid",
        "href": "https://drafts.csswg.org/mediaqueries-5/#descdef-media-grid",
        "initial": null,
@@ -18985,6 +19381,12 @@
        "href": "https://drafts.csswg.org/mediaqueries-5/#descdef-media-pointer",
        "initial": null,
        "syntax": "none | coarse | fine"
+      },
+      {
+       "name": "prefers-bold-text",
+       "href": "https://drafts.csswg.org/mediaqueries-5/#descdef-media-prefers-bold-text",
+       "initial": null,
+       "syntax": "no-preference | bold"
       },
       {
        "name": "prefers-color-scheme",
@@ -19704,6 +20106,39 @@
       "two-value-display",
       "mathml"
      ]
+    },
+    {
+     "id": "display-visibility",
+     "name": "display-visibility",
+     "kind": "property",
+     "spec": "https://drafts.csswg.org/css-display-4/#propdef-display-visibility",
+     "extended": [],
+     "syntax": "normal | none",
+     "prose": null,
+     "definition": {
+      "initial": "normal",
+      "appliesTo": "all elements",
+      "inherited": "no",
+      "percentages": "n/a",
+      "computedValue": "as specified",
+      "canonicalOrder": "per grammar",
+      "animationType": "see § 2.9 Animating and Interpolating display"
+     },
+     "longhands": [],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": null,
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": false,
+      "standardTrack": true
+     },
+     "support": null,
+     "baseline": null,
+     "example": null,
+     "modern": []
     },
     {
      "id": "order",
@@ -21604,7 +22039,10 @@
    "series": "filter-effects",
    "title": "Filter Effects",
    "spec": "https://drafts.csswg.org/filter-effects/",
-   "release": null,
+   "release": {
+    "url": "https://www.w3.org/TR/filter-effects-2/",
+    "status": "First Public Working Draft"
+   },
    "features": [
     {
      "id": "backdrop-filter",
@@ -21950,7 +22388,7 @@
      "compat": "css.types.filter-function.blur",
      "mdn": {
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/filter-function/blur",
-      "summary": "The <strong><code>blur()</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Functions\">function</a> applies a <a href=\"https://en.wikipedia.org/wiki/Gaussian_blur\">Gaussian blur</a> to the input image. It is used as a value for the <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/filter\"><code>filter</code></a> and <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter\"><code>backdrop-filter</code></a> properties."
+      "summary": "The <strong><code>blur()</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Functions\">function</a> is a <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/filter-function\"><code>filter-function</code></a> that applies a <a href=\"https://en.wikipedia.org/wiki/Gaussian_blur\">Gaussian blur</a> to the input image."
      },
      "status": {
       "deprecated": false,
@@ -23611,7 +24049,7 @@
      "compat": "css.properties.font-style",
      "mdn": {
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-style",
-      "summary": "The <strong><code>font-style</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property sets whether a font should be styled with a normal, italic, or oblique face from its <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-palette-values/font-family\"><code>font-family</code></a>."
+      "summary": "The <strong><code>font-style</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property sets whether a font should be styled with a normal, italic, or oblique face from its <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face/font-family\"><code>font-family</code></a>."
      },
      "status": {
       "deprecated": false,
@@ -23651,7 +24089,7 @@
      "kind": "property",
      "spec": "https://drafts.csswg.org/css-fonts-4/#propdef-font-synthesis",
      "extended": [],
-     "syntax": "none | [ weight || style || small-caps || position]",
+     "syntax": "none | [ weight || [ style | oblique-only ] || small-caps || position ]",
      "prose": null,
      "definition": {
       "initial": "weight style small-caps position",
@@ -24476,7 +24914,7 @@
      "compat": "css.properties.font-weight",
      "mdn": {
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-weight",
-      "summary": "The <strong><code>font-weight</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property sets the weight (or boldness) of the font. The weights available depend on the <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-palette-values/font-family\"><code>font-family</code></a> that is currently set."
+      "summary": "The <strong><code>font-weight</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property sets the weight (or boldness) of the font. The weights available depend on the <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face/font-family\"><code>font-family</code></a> that is currently set."
      },
      "status": {
       "deprecated": false,
@@ -24908,33 +25346,6 @@
       "js": null,
       "choices": null
      },
-     "modern": []
-    },
-    {
-     "id": "at-historical-forms",
-     "name": "@historical-forms",
-     "kind": "at-rule",
-     "spec": "https://drafts.csswg.org/css-fonts-4/#at-ruledef-font-feature-values-historical-forms",
-     "extended": [],
-     "syntax": "/* for @font-feature-values */\n@historical-forms { <declaration-list> }",
-     "prose": null,
-     "definition": null,
-     "longhands": [],
-     "legacyAliasOf": null,
-     "descriptors": [],
-     "for": [
-      "@font-feature-values"
-     ],
-     "compat": null,
-     "mdn": null,
-     "status": {
-      "deprecated": false,
-      "experimental": false,
-      "standardTrack": true
-     },
-     "support": null,
-     "baseline": null,
-     "example": null,
      "modern": []
     },
     {
@@ -25441,9 +25852,16 @@
       "chrome_android": "No",
       "safari_ios": "No"
      },
-     "baseline": null,
+     "baseline": {
+      "feature": "field-content",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
-     "modern": []
+     "modern": [
+      "field-content"
+     ]
     },
     {
      "id": "sel-pseudo-element-field-separator",
@@ -26366,15 +26784,27 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.at-rules.apply",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
-     "baseline": null,
+     "support": {
+      "chrome": "141 (flag)",
+      "edge": "141 (flag)",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "141 (flag)",
+      "safari_ios": "No"
+     },
+     "baseline": {
+      "feature": "mixin",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -26391,15 +26821,27 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.at-rules.contents",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
-     "baseline": null,
+     "support": {
+      "chrome": "141 (flag)",
+      "edge": "141 (flag)",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "141 (flag)",
+      "safari_ios": "No"
+     },
+     "baseline": {
+      "feature": "mixin",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -26409,7 +26851,7 @@
      "kind": "at-rule",
      "spec": "https://drafts.csswg.org/css-mixins-1/#at-ruledef-function",
      "extended": [],
-     "syntax": "@function <function-token> <function-parameter>#? ) [ returns <css-type> ]? { <declaration-rule-list> }",
+     "syntax": "@function <function-token> <function-parameter>#? ','? ) [ returns <css-type> ]? { <declaration-rule-list> }",
      "prose": null,
      "definition": null,
      "longhands": [],
@@ -26430,16 +26872,16 @@
      },
      "status": {
       "deprecated": false,
-      "experimental": true,
+      "experimental": false,
       "standardTrack": true
      },
      "support": {
       "chrome": "139",
       "edge": "139",
       "firefox": "No",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "139",
-      "safari_ios": "No"
+      "safari_ios": "27.3"
      },
      "baseline": {
       "feature": "function",
@@ -26463,22 +26905,34 @@
      "kind": "at-rule",
      "spec": "https://drafts.csswg.org/css-mixins-1/#at-ruledef-mixin",
      "extended": [],
-     "syntax": "@mixin [<function-token> <function-parameter>#? ) | <ident-token> ] { <block-contents> }",
+     "syntax": "@mixin [<function-token> <function-parameter>#? ','? ) | <ident-token> ] { <block-contents> }",
      "prose": null,
      "definition": null,
      "longhands": [],
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.at-rules.mixin",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
-     "baseline": null,
+     "support": {
+      "chrome": "141 (flag)",
+      "edge": "141 (flag)",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "141 (flag)",
+      "safari_ios": "No"
+     },
+     "baseline": {
+      "feature": "mixin",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -26495,15 +26949,27 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.at-rules.private",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
-     "baseline": null,
+     "support": {
+      "chrome": "141 (flag)",
+      "edge": "141 (flag)",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "141 (flag)",
+      "safari_ios": "No"
+     },
+     "baseline": {
+      "feature": "mixin",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -26884,7 +27350,10 @@
      "descriptors": [],
      "for": [],
      "compat": "css.properties.column-rule-inset",
-     "mdn": null,
+     "mdn": {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/column-rule-inset",
+      "summary": "The <strong><code>column-rule-inset</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties\">shorthand</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property can be used to offset all column rule segment cap and junction endpoints to the same or different values."
+     },
      "status": {
       "deprecated": false,
       "experimental": true,
@@ -26904,7 +27373,18 @@
       "lowDate": null,
       "highDate": null
      },
-     "example": null,
+     "example": {
+      "html": "<section id=\"default-example\">\n  <div id=\"example-element\">\n    <i>A</i>\n    <i>B</i>\n    <i>C</i>\n    <i>D</i>\n    <i>E</i>\n    <i>F</i>\n    <i>G</i>\n    <i>H</i>\n    <i>I</i>\n    <i>J</i>\n    <i>K</i>\n    <i>L</i>\n    <i>M</i>\n    <i>N</i>\n    <i>O</i>\n    <i>P</i>\n    <i>Q</i>\n\n    <i id=\"y\">Y</i>\n    <i id=\"z\">Z</i>\n    <i id=\"bang\">!</i>\n  </div>\n</section>",
+      "css": "#example-element {\n  display: grid;\n  grid-template-columns: repeat(7, 1fr);\n  rule: solid thick rebeccapurple;\n  column-rule-color: magenta;\n  gap: 1em;\n  rule-overlap: column-over-row;\n  rule-visibility-items: between;\n  border: 1px solid rebeccapurple;\n  overflow: visible;\n  margin: 1em;\n}\n#example-element i {\n  padding: 8px;\n  border: 1px dashed;\n}\n#y {\n  grid-column: 4 / 5;\n  grid-row: 4 / 5;\n}\n#z {\n  grid-column: 5 / 6;\n  grid-row: 4 / 5;\n}\n#bang {\n  grid-column: 6 / 7;\n  grid-row: 4 / 5;\n}",
+      "js": null,
+      "choices": [
+       "column-rule-inset: -20px / 20px;",
+       "column-rule-inset: 5px 10px / -5px -10px;",
+       "column-rule-inset: 1em;",
+       "column-rule-inset: 0.5em / 25%;",
+       "column-rule-inset: 1em / overlap-join;"
+      ]
+     },
      "modern": [
       "gap-decorations"
      ]
@@ -27427,7 +27907,7 @@
       "highDate": "2019-09-07"
      },
      "example": {
-      "html": "<section id=\"default-example\">\n  <p id=\"example-element\">\n    London. Noel term lately over, and the Lord George sitting in Lincoln's Inn\n    Hall. Great May weather. As much mud in the streets as if the waters had but\n    newly retired from the face of the earth, and it would not be weird to meet\n    an platypus, two feet long or so, waddling like an lizard up Morgan Hill.\n  </p>\n</section>",
+      "html": "<section id=\"default-example\">\n  <p id=\"example-element\">\n    London. Noel term lately over, and the Lord George sitting in Lincoln's Inn\n    Hall. Great May weather. As much mud in the streets as if the waters had but\n    newly retired from the face of the earth, and it would not be weird to meet\n    a platypus, two feet long or so, waddling like a lizard up Morgan Hill.\n  </p>\n</section>",
       "css": "#example-element {\n  columns: 6;\n  column-rule-width: thick;\n  column-rule-color: teal;\n  gap: 7px;\n}",
       "js": null,
       "choices": [
@@ -27450,7 +27930,7 @@
      "prose": null,
      "definition": {
       "initial": "normal",
-      "appliesTo": "grid containers and multicol containers",
+      "appliesTo": "grid containers, multicol containers, and grid lanes containers",
       "inherited": "no",
       "percentages": "n/a",
       "computedValue": "as specified",
@@ -27546,7 +28026,7 @@
       "highDate": "2019-09-07"
      },
      "example": {
-      "html": "<section id=\"default-example\">\n  <p id=\"example-element\">\n    London. Noel term lately over, and the Lord George sitting in Lincoln's Inn\n    Hall. Great May weather. As much mud in the streets as if the waters had but\n    newly retired from the face of the earth, and it would not be weird to meet\n    an platypus, two feet long or so, waddling like an lizard up Morgan Hill.\n  </p>\n</section>",
+      "html": "<section id=\"default-example\">\n  <p id=\"example-element\">\n    London. Noel term lately over, and the Lord George sitting in Lincoln's Inn\n    Hall. Great May weather. As much mud in the streets as if the waters had but\n    newly retired from the face of the earth, and it would not be weird to meet\n    a platypus, two feet long or so, waddling like a lizard up Morgan Hill.\n  </p>\n</section>",
       "css": "#example-element {\n  columns: 6;\n  column-rule-style: solid;\n  column-rule-color: teal;\n  gap: 7px;\n}",
       "js": null,
       "choices": [
@@ -27969,7 +28449,10 @@
      "descriptors": [],
      "for": [],
      "compat": "css.properties.row-rule-inset",
-     "mdn": null,
+     "mdn": {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/row-rule-inset",
+      "summary": "The <strong><code>row-rule-inset</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Shorthand_properties\">shorthand</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property can be used to offset all row rule segment cap and junction endpoints to the same or different values."
+     },
      "status": {
       "deprecated": false,
       "experimental": true,
@@ -27989,7 +28472,18 @@
       "lowDate": null,
       "highDate": null
      },
-     "example": null,
+     "example": {
+      "html": "<section id=\"default-example\">\n  <div id=\"example-element\">\n    <i>A</i>\n    <i>B</i>\n    <i>C</i>\n    <i>D</i>\n    <i>E</i>\n    <i>F</i>\n    <i>G</i>\n    <i>H</i>\n    <i>I</i>\n    <i>J</i>\n    <i>K</i>\n    <i>L</i>\n    <i>M</i>\n    <i>N</i>\n    <i>O</i>\n    <i>P</i>\n    <i>Q</i>\n\n    <i id=\"x\">X</i>\n    <i id=\"y\">Y</i>\n    <i id=\"z\">Z</i>\n  </div>\n</section>",
+      "css": "#example-element {\n  display: grid;\n  grid-template-columns: repeat(7, 1fr);\n  rule: solid thick rebeccapurple;\n  row-rule-color: magenta;\n  gap: 1em;\n  rule-overlap: row-over-column;\n  rule-visibility-items: between;\n  border: 1px solid rebeccapurple;\n  rule-break: intersection;\n  overflow: visible;\n  margin: 1em;\n}\n#example-element i {\n  padding: 8px;\n  border: 1px dashed;\n}\n#x {\n  grid-column: 3 / 4;\n  grid-row: 4 / 5;\n}\n#y {\n  grid-column: 4 / 5;\n  grid-row: 4 / 5;\n}\n#z {\n  grid-column: 5 / 6;\n  grid-row: 4 / 5;\n}",
+      "js": null,
+      "choices": [
+       "row-rule-inset: -10px / 10px;",
+       "row-rule-inset: 2px 5px / -2px -5px;",
+       "row-rule-inset: 0.5em;",
+       "row-rule-inset: 0.25em / 25%;",
+       "row-rule-inset: 0.1em / overlap-join;"
+      ]
+     },
      "modern": [
       "gap-decorations"
      ]
@@ -28318,7 +28812,7 @@
      "compat": "css.properties.row-rule-inset-junction-end",
      "mdn": {
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/row-rule-inset-junction-end",
-      "summary": "The <strong><code>row-rule-inset-junction-end</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property can be used to offset the end edge of row rule segments that are <a href=\"#understanding_junction_end\">junction endpoints</a>, that is, endpoints at gap junctions where rule segments intersect."
+      "summary": "The <strong><code>row-rule-inset-junction-end</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property can be used to offset the end edge of row rule segments that are <a href=\"#understanding_junction_endpoints\">junction endpoints</a>, that is, endpoints at gap junctions where rule segments intersect."
      },
      "status": {
       "deprecated": false,
@@ -28379,7 +28873,7 @@
      "compat": "css.properties.row-rule-inset-junction-start",
      "mdn": {
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/row-rule-inset-junction-start",
-      "summary": "The <strong><code>row-rule-inset-junction-start</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property can be used to offset the start edge of row rule segments that are <a href=\"#understanding_junction_start\">junction endpoints</a>; that is, endpoints at gap junctions where rule segments intersect."
+      "summary": "The <strong><code>row-rule-inset-junction-start</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property can be used to offset the start edge of row rule segments that are <a href=\"#understanding_junction_endpoints\">junction endpoints</a>; that is, endpoints at gap junctions where rule segments intersect."
      },
      "status": {
       "deprecated": false,
@@ -28537,7 +29031,7 @@
      "prose": null,
      "definition": {
       "initial": "normal",
-      "appliesTo": "grid containers and multicol containers",
+      "appliesTo": "grid containers, multicol containers, and grid lanes containers",
       "inherited": "no",
       "percentages": "n/a",
       "computedValue": "as specified",
@@ -28905,7 +29399,8 @@
       "animationType": "see individual properties"
      },
      "longhands": [
-      "column-rule-inset-cap"
+      "column-rule-inset-cap",
+      "row-rule-inset-cap"
      ],
      "legacyAliasOf": null,
      "descriptors": [],
@@ -29018,7 +29513,8 @@
       "animationType": "see individual properties"
      },
      "longhands": [
-      "column-rule-inset-junction"
+      "column-rule-inset-junction",
+      "row-rule-inset-junction"
      ],
      "legacyAliasOf": null,
      "descriptors": [],
@@ -29253,7 +29749,8 @@
       "animationType": "see individual properties"
      },
      "longhands": [
-      "column-rule-visibility-items"
+      "column-rule-visibility-items",
+      "row-rule-visibility-items"
      ],
      "legacyAliasOf": null,
      "descriptors": [],
@@ -29596,7 +30093,7 @@
      "kind": "property",
      "spec": "https://drafts.csswg.org/css-content-3/#propdef-quotes",
      "extended": [],
-     "syntax": "auto | none | bikeshed-this | [ <string> <string> ]+",
+     "syntax": "auto | none | [ <string> <string> ]+",
      "prose": null,
      "definition": {
       "initial": "auto",
@@ -29614,7 +30111,7 @@
      "compat": "css.properties.quotes",
      "mdn": {
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/quotes",
-      "summary": "The <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <strong><code>quotes</code></strong> property sets how the browser should render quotation marks that are automatically added to the HTML <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/q\"><code>&lt;q&gt;</code></a> element or added using the <code>open-quotes</code> or <code>close-quotes</code> (or omitted using the <code>no-open-quote</code> and <code>no-close-quote</code>) values of the of the CSS <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/content\"><code>content</code></a> property."
+      "summary": "The <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <strong><code>quotes</code></strong> property sets the quotation marks that the browser uses for the <code>open-quote</code> or <code>close-quote</code> keyword values of the CSS <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/content\"><code>content</code></a> property."
      },
      "status": {
       "deprecated": false,
@@ -29748,7 +30245,7 @@
      "compat": "css.types.string",
      "mdn": {
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/string",
-      "summary": "The <strong><code>&lt;string&gt;</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Data_types\">data type</a> represents a sequence of characters. Strings are used in numerous CSS properties, such as <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/content\"><code>content</code></a>, <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-palette-values/font-family\"><code>font-family</code></a>, and <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/quotes\"><code>quotes</code></a>."
+      "summary": "The <strong><code>&lt;string&gt;</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Data_types\">data type</a> represents a sequence of characters. Strings are used in numerous CSS properties, such as <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/content\"><code>content</code></a>, <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face/font-family\"><code>font-family</code></a>, and <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/quotes\"><code>quotes</code></a>."
      },
      "status": {
       "deprecated": false,
@@ -30148,10 +30645,10 @@
      "support": {
       "chrome": "No",
       "edge": "No",
-      "firefox": "No",
-      "safari": "26.4",
+      "firefox": "Preview",
+      "safari": "27.2",
       "chrome_android": "No",
-      "safari_ios": "26.4"
+      "safari_ios": "27.2"
      },
      "baseline": {
       "feature": "grid-lanes",
@@ -31209,7 +31706,7 @@
    "spec": "https://drafts.csswg.org/css-image-animation/",
    "release": {
     "url": "https://www.w3.org/TR/css-image-animation-1/",
-    "status": "First Public Working Draft"
+    "status": "Working Draft"
    },
    "features": [
     {
@@ -31252,7 +31749,7 @@
      "spec": "https://drafts.csswg.org/css-image-animation-1/#selectordef-animated-image",
      "extended": [],
      "syntax": ":animated-image",
-     "prose": "The :animated-image pseudo-class matches elements representing a declarative image where a animated image has been loaded. For the animated-image pseudo-class to match, the image must not only be in a format that is capable of animation, but must also be an actually animated image.",
+     "prose": "The :animated-image pseudo-class matches elements representing a declarative image where an animated image has been loaded. For the animated-image pseudo-class to match, the image must not only be in a format that is capable of animation, but must also be an actually animated image.",
      "definition": null,
      "longhands": [],
      "legacyAliasOf": null,
@@ -31579,16 +32076,16 @@
      },
      "status": {
       "deprecated": false,
-      "experimental": true,
+      "experimental": false,
       "standardTrack": true
      },
      "support": {
       "chrome": "104",
       "edge": "104",
       "firefox": "No",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "104",
-      "safari_ios": "No"
+      "safari_ios": "27.3"
      },
      "baseline": {
       "feature": "object-view-box",
@@ -31965,6 +32462,7 @@
       "choices": [
        "background: radial-gradient(#e66465, #9198e5);",
        "background: radial-gradient(closest-side, #3f87a6, #ebf8e1, #f69d3c);",
+       "background: radial-gradient(ellipse 75% 50% at 15% 85%, #ffff00, transparent);",
        "background: radial-gradient(\n  circle at 100%,\n  #333333,\n  #333333 50%,\n  #eeeeee 75%,\n  #333333 75%\n);",
        "background:\n  radial-gradient(ellipse at top, #e66465, transparent),\n  radial-gradient(ellipse at bottom, #4d9f0c, transparent);"
       ]
@@ -33155,7 +33653,7 @@
      "kind": "function",
      "spec": "https://drafts.csswg.org/css-link-params-1/#funcdef-param",
      "extended": [],
-     "syntax": "param( <param-spec> , <declaration-value>? )",
+     "syntax": "param( <param-spec> [ ':' <declaration-value>? ]? )",
      "prose": "All three methods of setting link parameters share the same syntax for defining a parameter, using the param() function:",
      "definition": null,
      "longhands": [],
@@ -36848,9 +37346,16 @@
       "chrome_android": "156",
       "safari_ios": "No"
      },
-     "baseline": null,
+     "baseline": {
+      "feature": "navigation-source",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
-     "modern": []
+     "modern": [
+      "navigation-source"
+     ]
     },
     {
      "id": "fn-url-pattern",
@@ -37051,7 +37556,7 @@
      "kind": "property",
      "spec": "https://drafts.csswg.org/css-overflow-4/#propdef-line-clamp",
      "extended": [],
-     "syntax": "none | [<'max-lines'> || <'block-ellipsis'>] -webkit-legacy?",
+     "syntax": "none | [<integer [1,∞]> || auto || <'block-ellipsis'>] -webkit-legacy?",
      "prose": null,
      "definition": {
       "initial": "none",
@@ -37108,7 +37613,7 @@
      "kind": "property",
      "spec": "https://drafts.csswg.org/css-overflow-4/#propdef-max-lines",
      "extended": [],
-     "syntax": "auto || <integer [1,∞]>",
+     "syntax": "<integer [1,∞]> || auto",
      "prose": null,
      "definition": {
       "initial": "auto",
@@ -37844,10 +38349,10 @@
      },
      "support": {
       "chrome": "153",
-      "edge": "No",
+      "edge": "153",
       "firefox": "No",
       "safari": "No",
-      "chrome_android": "No",
+      "chrome_android": "153",
       "safari_ios": "No"
      },
      "baseline": {
@@ -38214,7 +38719,7 @@
      "spec": "https://drafts.csswg.org/css-overflow-5/#selectordef-scroll-marker",
      "extended": [],
      "syntax": "::scroll-marker",
-     "prose": "When the computed content value of a ::scroll-marker pseudo-element is not none and its nearest ancestor scroll container scroll container has a computed scroll-marker-group property that is not none, the pseudo-element generates a box attached as a child of the ::scroll-marker-group pseudo-element’s generated box on its nearest ancestor scroll container. These boxes are added in the tree order of their originating element.",
+     "prose": "When the computed content value of a ::scroll-marker pseudo-element is not none and its nearest scroll container has a computed scroll-marker-group property that is not none, the pseudo-element generates a box attached as a child of the ::scroll-marker-group pseudo-element’s generated box on its nearest scroll container. These boxes are added in the tree order of their originating element.",
      "definition": null,
      "longhands": [],
      "legacyAliasOf": null,
@@ -38471,22 +38976,19 @@
    "series": "css-overscroll",
    "title": "CSS Overscroll Behavior",
    "spec": "https://drafts.csswg.org/css-overscroll/",
-   "release": {
-    "url": "https://www.w3.org/TR/css-overscroll-1/",
-    "status": "First Public Working Draft"
-   },
+   "release": null,
    "features": [
     {
      "id": "overscroll-behavior",
      "name": "overscroll-behavior",
      "kind": "property",
-     "spec": "https://drafts.csswg.org/css-overscroll-1/#propdef-overscroll-behavior",
+     "spec": "https://drafts.csswg.org/css-overscroll-2/#propdef-overscroll-behavior",
      "extended": [],
      "syntax": "[ contain | none | auto | chain ]{1,2}",
      "prose": null,
      "definition": {
       "initial": "auto auto",
-      "appliesTo": "scroll container elements",
+      "appliesTo": "scroll container and overscroll container elements",
       "inherited": "no",
       "percentages": "n/a",
       "computedValue": "see individual properties",
@@ -38543,13 +39045,13 @@
      "id": "overscroll-behavior-block",
      "name": "overscroll-behavior-block",
      "kind": "property",
-     "spec": "https://drafts.csswg.org/css-overscroll-1/#propdef-overscroll-behavior-block",
+     "spec": "https://drafts.csswg.org/css-overscroll-2/#propdef-overscroll-behavior-block",
      "extended": [],
      "syntax": "contain | none | auto | chain",
      "prose": null,
      "definition": {
       "initial": "auto",
-      "appliesTo": "scroll container elements",
+      "appliesTo": "scroll container and overscroll container elements",
       "inherited": "no",
       "percentages": "N/A",
       "computedValue": "as specified",
@@ -38598,13 +39100,13 @@
      "id": "overscroll-behavior-inline",
      "name": "overscroll-behavior-inline",
      "kind": "property",
-     "spec": "https://drafts.csswg.org/css-overscroll-1/#propdef-overscroll-behavior-inline",
+     "spec": "https://drafts.csswg.org/css-overscroll-2/#propdef-overscroll-behavior-inline",
      "extended": [],
      "syntax": "contain | none | auto | chain",
      "prose": null,
      "definition": {
       "initial": "auto",
-      "appliesTo": "scroll container elements",
+      "appliesTo": "scroll container and overscroll container elements",
       "inherited": "no",
       "percentages": "N/A",
       "computedValue": "as specified",
@@ -38653,13 +39155,13 @@
      "id": "overscroll-behavior-x",
      "name": "overscroll-behavior-x",
      "kind": "property",
-     "spec": "https://drafts.csswg.org/css-overscroll-1/#propdef-overscroll-behavior-x",
+     "spec": "https://drafts.csswg.org/css-overscroll-2/#propdef-overscroll-behavior-x",
      "extended": [],
      "syntax": "contain | none | auto | chain",
      "prose": null,
      "definition": {
       "initial": "auto",
-      "appliesTo": "scroll container elements",
+      "appliesTo": "scroll container and overscroll container elements",
       "inherited": "no",
       "percentages": "N/A",
       "computedValue": "as specified",
@@ -38703,13 +39205,13 @@
      "id": "overscroll-behavior-y",
      "name": "overscroll-behavior-y",
      "kind": "property",
-     "spec": "https://drafts.csswg.org/css-overscroll-1/#propdef-overscroll-behavior-y",
+     "spec": "https://drafts.csswg.org/css-overscroll-2/#propdef-overscroll-behavior-y",
      "extended": [],
      "syntax": "contain | none | auto | chain",
      "prose": null,
      "definition": {
       "initial": "auto",
-      "appliesTo": "scroll container elements",
+      "appliesTo": "scroll container and overscroll container elements",
       "inherited": "no",
       "percentages": "N/A",
       "computedValue": "as specified",
@@ -38748,6 +39250,110 @@
      "modern": [
       "overscroll-behavior"
      ]
+    },
+    {
+     "id": "overscroll-container-type",
+     "name": "overscroll-container-type",
+     "kind": "property",
+     "spec": "https://drafts.csswg.org/css-overscroll-2/#propdef-overscroll-container-type",
+     "extended": [],
+     "syntax": "auto | push | overlay | none",
+     "prose": null,
+     "definition": {
+      "initial": "auto",
+      "appliesTo": "all elements",
+      "inherited": "no",
+      "percentages": "N/A",
+      "computedValue": "specified keyword",
+      "canonicalOrder": "per grammar",
+      "animationType": "discrete"
+     },
+     "longhands": [],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": "css.properties.overscroll-container-type",
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": true,
+      "standardTrack": true
+     },
+     "support": {
+      "chrome": "147 (flag)",
+      "edge": "147 (flag)",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "147 (flag)",
+      "safari_ios": "No"
+     },
+     "baseline": null,
+     "example": null,
+     "modern": []
+    },
+    {
+     "id": "sel-overscroll-closed",
+     "name": ":overscroll-closed",
+     "kind": "selector",
+     "spec": "https://drafts.csswg.org/css-overscroll-2/#selectordef-overscroll-closed",
+     "extended": [],
+     "syntax": ":overscroll-closed",
+     "prose": "The :overscroll-closed pseudo-class matches an overscroll area whose overscrolling state is false.",
+     "definition": null,
+     "longhands": [],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": "css.selectors.overscroll-closed",
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": true,
+      "standardTrack": true
+     },
+     "support": {
+      "chrome": "147 (flag)",
+      "edge": "147 (flag)",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "147 (flag)",
+      "safari_ios": "No"
+     },
+     "baseline": null,
+     "example": null,
+     "modern": []
+    },
+    {
+     "id": "sel-overscroll-open",
+     "name": ":overscroll-open",
+     "kind": "selector",
+     "spec": "https://drafts.csswg.org/css-overscroll-2/#selectordef-overscroll-open",
+     "extended": [],
+     "syntax": ":overscroll-open",
+     "prose": "The :overscroll-open pseudo-class matches an overscroll area whose overscrolling state is true (see § 6.1 Event Dispatch).",
+     "definition": null,
+     "longhands": [],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": "css.selectors.overscroll-open",
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": true,
+      "standardTrack": true
+     },
+     "support": {
+      "chrome": "147 (flag)",
+      "edge": "147 (flag)",
+      "firefox": "No",
+      "safari": "No",
+      "chrome_android": "147 (flag)",
+      "safari_ios": "No"
+     },
+     "baseline": null,
+     "example": null,
+     "modern": []
     }
    ]
   },
@@ -39675,9 +40281,12 @@
   {
    "slug": "pointer-animations",
    "series": "pointer-animations",
-   "title": "Pointer-driven Animations",
+   "title": "Pointer-driven Animations Module",
    "spec": "https://drafts.csswg.org/pointer-animations/",
-   "release": null,
+   "release": {
+    "url": "https://www.w3.org/TR/pointer-animations-1/",
+    "status": "First Public Working Draft"
+   },
    "features": [
     {
      "id": "animation-range-center",
@@ -39918,8 +40527,10 @@
      "name": "inset",
      "kind": "property",
      "spec": "https://drafts.csswg.org/css-position-3/#propdef-inset",
-     "extended": [],
-     "syntax": "<'top'>{1,4}",
+     "extended": [
+      "https://drafts.csswg.org/css-spatial-1/"
+     ],
+     "syntax": "<'top'>{1,4} | <'top'>{1,4} / <'inset-back'> <'inset-front'>?",
      "prose": null,
      "definition": {
       "initial": "auto",
@@ -40467,9 +41078,10 @@
      "kind": "property",
      "spec": "https://drafts.csswg.org/css-position-3/#propdef-position",
      "extended": [
+      "https://drafts.csswg.org/css-spatial-1/",
       "https://drafts.csswg.org/css-gcpm-3/"
      ],
-     "syntax": "static | relative | absolute | sticky | fixed | <running()>",
+     "syntax": "static | relative | absolute | sticky | fixed | spatial-absolute | <running()>",
      "prose": null,
      "definition": {
       "initial": "static",
@@ -40711,7 +41323,7 @@
      "kind": "at-rule",
      "spec": "https://drafts.css-houdini.org/css-properties-values-api-1/#at-ruledef-property",
      "extended": [],
-     "syntax": "@property <custom-property-name># { <declaration-list> }",
+     "syntax": "@property <custom-property-name># { <declaration-list> } | @property <custom-property-name> <css-type>? [: <declaration-value>? ]? ;",
      "prose": null,
      "definition": null,
      "longhands": [],
@@ -41170,9 +41782,9 @@
       "chrome": "86",
       "edge": "86",
       "firefox": "68",
-      "safari": "11.1",
+      "safari": "27.3",
       "chrome_android": "86",
-      "safari_ios": "11.3"
+      "safari_ios": "27.3"
      },
      "baseline": {
       "feature": "marker",
@@ -41860,7 +42472,7 @@
      "compat": "css.properties.ruby-overhang",
      "mdn": {
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/ruby-overhang",
-      "summary": "The <strong><code>ruby-overhang</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property specifies whether or not a <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ruby\"><code>&lt;ruby&gt;</code></a> annotation overhangs any surrounding text."
+      "summary": "The <strong><code>ruby-overhang</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property specifies whether or not a <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ruby\"><code>&lt;ruby&gt;</code></a> annotation is permitted to overhang any surrounding text."
      },
      "status": {
       "deprecated": false,
@@ -41883,10 +42495,11 @@
      },
      "example": {
       "html": "<section id=\"default-example\">\n  <p id=\"example-element\">\n    あの<ruby>表<rp>(</rp><rt>ひょう</rt><rp>)</rp></ruby\n    ><ruby>現<rp>(</rp><rt>げん</rt><rp>)</rp></ruby>は面白い。\n  </p>\n</section>",
-      "css": "#default-example {\n  font-size: 2em;\n}",
+      "css": "#default-example {\n  font-size: 2em;\n}\n\nrt {\n  font-size: 0.8em;\n}",
       "js": null,
       "choices": [
        "ruby-overhang: auto;",
+       "ruby-overhang: spaces;",
        "ruby-overhang: none;"
       ]
      },
@@ -41971,7 +42584,7 @@
      "kind": "property",
      "spec": "https://w3c.github.io/svgwg/svg2-draft/painting.html#ColorInterpolationProperty",
      "extended": [],
-     "syntax": "auto | sRGB | linearRGB",
+     "syntax": "auto | sRGB | linearRGB | <color-interpolation-method>",
      "prose": null,
      "definition": {
       "initial": "sRGB",
@@ -42588,7 +43201,7 @@
      "kind": "property",
      "spec": "https://w3c.github.io/svgwg/svg2-draft/geometry.html#RProperty",
      "extended": [],
-     "syntax": "<length-percentage>",
+     "syntax": "<length-percentage [0,∞]>",
      "prose": null,
      "definition": {
       "initial": "0",
@@ -42641,7 +43254,7 @@
      "kind": "property",
      "spec": "https://w3c.github.io/svgwg/svg2-draft/geometry.html#RxProperty",
      "extended": [],
-     "syntax": "<length-percentage> | auto",
+     "syntax": "<length-percentage [0,∞]> | auto",
      "prose": null,
      "definition": {
       "initial": "auto",
@@ -42694,7 +43307,7 @@
      "kind": "property",
      "spec": "https://w3c.github.io/svgwg/svg2-draft/geometry.html#RyProperty",
      "extended": [],
-     "syntax": "<length-percentage> | auto",
+     "syntax": "<length-percentage [0,∞]> | auto",
      "prose": null,
      "definition": {
       "initial": "auto",
@@ -44774,7 +45387,9 @@
        "scroll-snap-type: x proximity;"
       ]
      },
-     "modern": []
+     "modern": [
+      "scroll-snap-type-pair"
+     ]
     },
     {
      "id": "sel-snapped",
@@ -46016,8 +46631,8 @@
      },
      "baseline": {
       "feature": "media-pseudos",
-      "status": false,
-      "lowDate": null,
+      "status": "low",
+      "lowDate": "2026-11-19",
       "highDate": null
      },
      "example": null,
@@ -46749,13 +47364,13 @@
      },
      "status": {
       "deprecated": false,
-      "experimental": true,
+      "experimental": false,
       "standardTrack": true
      },
      "support": {
       "chrome": "No",
       "edge": "No",
-      "firefox": "Preview (flag)",
+      "firefox": "162",
       "safari": "27",
       "chrome_android": "No",
       "safari_ios": "27"
@@ -47406,8 +48021,8 @@
      },
      "baseline": {
       "feature": "media-pseudos",
-      "status": false,
-      "lowDate": null,
+      "status": "low",
+      "lowDate": "2026-11-19",
       "highDate": null
      },
      "example": null,
@@ -47994,8 +48609,8 @@
      },
      "baseline": {
       "feature": "media-pseudos",
-      "status": false,
-      "lowDate": null,
+      "status": "low",
+      "lowDate": "2026-11-19",
       "highDate": null
      },
      "example": null,
@@ -48123,8 +48738,8 @@
      },
      "baseline": {
       "feature": "media-pseudos",
-      "status": false,
-      "lowDate": null,
+      "status": "low",
+      "lowDate": "2026-11-19",
       "highDate": null
      },
      "example": null,
@@ -48427,8 +49042,8 @@
      },
      "baseline": {
       "feature": "media-pseudos",
-      "status": false,
-      "lowDate": null,
+      "status": "low",
+      "lowDate": "2026-11-19",
       "highDate": null
      },
      "example": null,
@@ -48469,8 +49084,8 @@
      },
      "baseline": {
       "feature": "media-pseudos",
-      "status": false,
-      "lowDate": null,
+      "status": "low",
+      "lowDate": "2026-11-19",
       "highDate": null
      },
      "example": null,
@@ -48511,9 +49126,9 @@
      },
      "baseline": {
       "feature": "state",
-      "status": "low",
+      "status": "high",
       "lowDate": "2024-05-17",
-      "highDate": null
+      "highDate": "2026-11-17"
      },
      "example": null,
      "modern": [
@@ -48807,8 +49422,8 @@
      },
      "baseline": {
       "feature": "media-pseudos",
-      "status": false,
-      "lowDate": null,
+      "status": "low",
+      "lowDate": "2026-11-19",
       "highDate": null
      },
      "example": null,
@@ -49692,7 +50307,9 @@
        "clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);"
       ]
      },
-     "modern": []
+     "modern": [
+      "shapes-polygon-round"
+     ]
     },
     {
      "id": "fn-rect",
@@ -49858,7 +50475,7 @@
      "compat": "css.types.basic-shape",
      "mdn": {
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/basic-shape",
-      "summary": "The <strong><code>&lt;basic-shape&gt;</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Data_types\">data type</a> represents a shape used in the <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-shape\"><code>border-shape</code></a>, <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path\"><code>clip-path</code></a>, <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/offset-path\"><code>offset-path</code></a>, and <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/shape-outside\"><code>shape-outside</code></a> properties."
+      "summary": "The <strong><code>&lt;basic-shape&gt;</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Data_types\">data type</a> represents a shape."
      },
      "status": {
       "deprecated": false,
@@ -49891,6 +50508,659 @@
        "clip-path: path(\"M 50,245 A 160,160 0,0,1 360,120 z\");"
       ]
      },
+     "modern": []
+    }
+   ]
+  },
+  {
+   "slug": "css-spatial",
+   "series": "css-spatial",
+   "title": "CSS Spatial Layout",
+   "spec": "https://drafts.csswg.org/css-spatial/",
+   "release": null,
+   "features": [
+    {
+     "id": "environment",
+     "name": "environment",
+     "kind": "property",
+     "spec": "https://drafts.csswg.org/css-spatial-1/#propdef-environment",
+     "extended": [],
+     "syntax": "auto | none | [ <dashed-ident> || <'environment-intensity'> || <'environment-rotate'> ]#",
+     "prose": null,
+     "definition": {
+      "initial": "see individual properties",
+      "appliesTo": "see individual properties",
+      "inherited": "see individual properties",
+      "percentages": "see individual properties",
+      "computedValue": "see individual properties",
+      "canonicalOrder": "per grammar",
+      "animationType": "see individual properties"
+     },
+     "longhands": [
+      "environment-map",
+      "environment-intensity",
+      "environment-rotate"
+     ],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": null,
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": false,
+      "standardTrack": true
+     },
+     "support": null,
+     "baseline": null,
+     "example": null,
+     "modern": []
+    },
+    {
+     "id": "environment-intensity",
+     "name": "environment-intensity",
+     "kind": "property",
+     "spec": "https://drafts.csswg.org/css-spatial-1/#propdef-environment-intensity",
+     "extended": [],
+     "syntax": "<number [0,∞]>#",
+     "prose": null,
+     "definition": {
+      "initial": "1",
+      "appliesTo": "elements participating in a back spatial context",
+      "inherited": "yes",
+      "percentages": "n/a",
+      "computedValue": "as specified",
+      "canonicalOrder": "per grammar",
+      "animationType": "by computed value type"
+     },
+     "longhands": [],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": null,
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": false,
+      "standardTrack": true
+     },
+     "support": null,
+     "baseline": null,
+     "example": null,
+     "modern": []
+    },
+    {
+     "id": "environment-map",
+     "name": "environment-map",
+     "kind": "property",
+     "spec": "https://drafts.csswg.org/css-spatial-1/#propdef-environment-map",
+     "extended": [],
+     "syntax": "auto | none | <dashed-ident>#",
+     "prose": null,
+     "definition": {
+      "initial": "auto",
+      "appliesTo": "elements participating in a back spatial context",
+      "inherited": "yes",
+      "percentages": "n/a",
+      "computedValue": "as specified",
+      "canonicalOrder": "per grammar",
+      "animationType": "discrete"
+     },
+     "longhands": [],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": null,
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": false,
+      "standardTrack": true
+     },
+     "support": null,
+     "baseline": null,
+     "example": null,
+     "modern": []
+    },
+    {
+     "id": "environment-rotate",
+     "name": "environment-rotate",
+     "kind": "property",
+     "spec": "https://drafts.csswg.org/css-spatial-1/#propdef-environment-rotate",
+     "extended": [],
+     "syntax": "[ <angle> && [ x | y | z | <number>{3} ]? ]#",
+     "prose": null,
+     "definition": {
+      "initial": "0deg",
+      "appliesTo": "elements participating in a back spatial context",
+      "inherited": "yes",
+      "percentages": "n/a",
+      "computedValue": "as specified",
+      "canonicalOrder": "per grammar",
+      "animationType": "by computed value type"
+     },
+     "longhands": [],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": null,
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": false,
+      "standardTrack": true
+     },
+     "support": null,
+     "baseline": null,
+     "example": null,
+     "modern": []
+    },
+    {
+     "id": "front-limit",
+     "name": "front-limit",
+     "kind": "property",
+     "spec": "https://drafts.csswg.org/css-spatial-1/#propdef-front-limit",
+     "extended": [],
+     "syntax": "<length [0,∞]> | max",
+     "prose": null,
+     "definition": {
+      "initial": "TBD",
+      "appliesTo": "spatial containers",
+      "inherited": "yes",
+      "percentages": "n/a",
+      "computedValue": "a computed <length>",
+      "canonicalOrder": "per grammar",
+      "animationType": "by computed value type"
+     },
+     "longhands": [],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": null,
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": false,
+      "standardTrack": true
+     },
+     "support": null,
+     "baseline": null,
+     "example": null,
+     "modern": []
+    },
+    {
+     "id": "inset-back",
+     "name": "inset-back",
+     "kind": "property",
+     "spec": "https://drafts.csswg.org/css-spatial-1/#propdef-inset-back",
+     "extended": [],
+     "syntax": "<'top'>",
+     "prose": null,
+     "definition": {
+      "initial": "auto",
+      "appliesTo": "positioned boxes contained by a spatial container",
+      "inherited": "no",
+      "percentages": "for relative spatial positioning, relative to the distance from the containing block to the front limit plane; for absolute spatial positioning, relative to the z-axis size of the containing volume.",
+      "computedValue": "as specified",
+      "canonicalOrder": "per grammar",
+      "animationType": "by computed value type"
+     },
+     "longhands": [],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": null,
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": false,
+      "standardTrack": true
+     },
+     "support": null,
+     "baseline": null,
+     "example": null,
+     "modern": []
+    },
+    {
+     "id": "inset-bottom",
+     "name": "inset-bottom",
+     "kind": "property",
+     "spec": "https://drafts.csswg.org/css-spatial-1/#propdef-inset-bottom",
+     "extended": [],
+     "syntax": "<'top'>",
+     "prose": null,
+     "definition": {
+      "initial": "see individual properties",
+      "appliesTo": "see individual properties",
+      "inherited": "see individual properties",
+      "percentages": "see individual properties",
+      "computedValue": "see individual properties",
+      "canonicalOrder": "per grammar",
+      "animationType": "see individual properties"
+     },
+     "longhands": [
+      "top"
+     ],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": null,
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": false,
+      "standardTrack": true
+     },
+     "support": null,
+     "baseline": null,
+     "example": null,
+     "modern": []
+    },
+    {
+     "id": "inset-front",
+     "name": "inset-front",
+     "kind": "property",
+     "spec": "https://drafts.csswg.org/css-spatial-1/#propdef-inset-front",
+     "extended": [],
+     "syntax": "<'top'>",
+     "prose": null,
+     "definition": {
+      "initial": "auto",
+      "appliesTo": "positioned boxes contained by a spatial container",
+      "inherited": "no",
+      "percentages": "for relative spatial positioning, relative to the distance from the containing block to the front limit plane; for absolute spatial positioning, relative to the z-axis size of the containing volume.",
+      "computedValue": "as specified",
+      "canonicalOrder": "per grammar",
+      "animationType": "by computed value type"
+     },
+     "longhands": [],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": null,
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": false,
+      "standardTrack": true
+     },
+     "support": null,
+     "baseline": null,
+     "example": null,
+     "modern": []
+    },
+    {
+     "id": "inset-left",
+     "name": "inset-left",
+     "kind": "property",
+     "spec": "https://drafts.csswg.org/css-spatial-1/#propdef-inset-left",
+     "extended": [],
+     "syntax": "<'top'>",
+     "prose": null,
+     "definition": {
+      "initial": "see individual properties",
+      "appliesTo": "see individual properties",
+      "inherited": "see individual properties",
+      "percentages": "see individual properties",
+      "computedValue": "see individual properties",
+      "canonicalOrder": "per grammar",
+      "animationType": "see individual properties"
+     },
+     "longhands": [
+      "top"
+     ],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": null,
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": false,
+      "standardTrack": true
+     },
+     "support": null,
+     "baseline": null,
+     "example": null,
+     "modern": []
+    },
+    {
+     "id": "inset-right",
+     "name": "inset-right",
+     "kind": "property",
+     "spec": "https://drafts.csswg.org/css-spatial-1/#propdef-inset-right",
+     "extended": [],
+     "syntax": "<'top'>",
+     "prose": null,
+     "definition": {
+      "initial": "see individual properties",
+      "appliesTo": "see individual properties",
+      "inherited": "see individual properties",
+      "percentages": "see individual properties",
+      "computedValue": "see individual properties",
+      "canonicalOrder": "per grammar",
+      "animationType": "see individual properties"
+     },
+     "longhands": [
+      "top"
+     ],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": null,
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": false,
+      "standardTrack": true
+     },
+     "support": null,
+     "baseline": null,
+     "example": null,
+     "modern": []
+    },
+    {
+     "id": "inset-top",
+     "name": "inset-top",
+     "kind": "property",
+     "spec": "https://drafts.csswg.org/css-spatial-1/#propdef-inset-top",
+     "extended": [],
+     "syntax": "<'top'>",
+     "prose": null,
+     "definition": {
+      "initial": "see individual properties",
+      "appliesTo": "see individual properties",
+      "inherited": "see individual properties",
+      "percentages": "see individual properties",
+      "computedValue": "see individual properties",
+      "canonicalOrder": "per grammar",
+      "animationType": "see individual properties"
+     },
+     "longhands": [
+      "top"
+     ],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": null,
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": false,
+      "standardTrack": true
+     },
+     "support": null,
+     "baseline": null,
+     "example": null,
+     "modern": []
+    },
+    {
+     "id": "portal-action",
+     "name": "portal-action",
+     "kind": "property",
+     "spec": "https://drafts.csswg.org/css-spatial-1/#propdef-portal-action",
+     "extended": [],
+     "syntax": "none | orbit || resize || [ pan | pan-inline || pan-block || pan-x || pan-y || pan-z ]",
+     "prose": null,
+     "definition": {
+      "initial": "none",
+      "appliesTo": "spatial containers establishing a back spatial context",
+      "inherited": "no",
+      "percentages": "n/a",
+      "computedValue": "as specified",
+      "canonicalOrder": "per grammar",
+      "animationType": "discrete"
+     },
+     "longhands": [],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": null,
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": false,
+      "standardTrack": true
+     },
+     "support": null,
+     "baseline": null,
+     "example": null,
+     "modern": []
+    },
+    {
+     "id": "portal-stage",
+     "name": "portal-stage",
+     "kind": "property",
+     "spec": "https://drafts.csswg.org/css-spatial-1/#propdef-portal-stage",
+     "extended": [],
+     "syntax": "[ auto | <length> ]{1,4} [ / [ auto | <length> ]{1,2} ]?",
+     "prose": null,
+     "definition": {
+      "initial": "auto",
+      "appliesTo": "spatial containers establishing a back spatial context",
+      "inherited": "no",
+      "percentages": "n/a",
+      "computedValue": "as specified, but with lengths made absolute",
+      "canonicalOrder": "per grammar",
+      "animationType": "by computed value"
+     },
+     "longhands": [],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": null,
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": false,
+      "standardTrack": true
+     },
+     "support": null,
+     "baseline": null,
+     "example": null,
+     "modern": []
+    },
+    {
+     "id": "portal-transform",
+     "name": "portal-transform",
+     "kind": "property",
+     "spec": "https://drafts.csswg.org/css-spatial-1/#propdef-portal-transform",
+     "extended": [],
+     "syntax": "none | auto | auto? <transform-list> | <transform-list> auto <transform-list>?",
+     "prose": null,
+     "definition": {
+      "initial": "auto",
+      "appliesTo": "spatial containers establishing a back spatial context",
+      "inherited": "no",
+      "percentages": "n/a",
+      "computedValue": "as specified, but with lengths made absolute",
+      "canonicalOrder": "per grammar",
+      "animationType": "Discrete if the presence of the none or auto keyword differs; otherwise interpolate each <transform-list> independently, see CSS Transforms 1 § 9 Interpolation of Transforms."
+     },
+     "longhands": [],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": null,
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": false,
+      "standardTrack": true
+     },
+     "support": null,
+     "baseline": null,
+     "example": null,
+     "modern": []
+    },
+    {
+     "id": "position-context",
+     "name": "position-context",
+     "kind": "property",
+     "spec": "https://drafts.csswg.org/css-spatial-1/#propdef-position-context",
+     "extended": [],
+     "syntax": "container | anchor",
+     "prose": null,
+     "definition": {
+      "initial": "container",
+      "appliesTo": "absolutely positioned boxes",
+      "inherited": "no",
+      "percentages": "n/a",
+      "computedValue": "as specified",
+      "canonicalOrder": "per grammar",
+      "animationType": "discrete"
+     },
+     "longhands": [],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": null,
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": false,
+      "standardTrack": true
+     },
+     "support": null,
+     "baseline": null,
+     "example": null,
+     "modern": []
+    },
+    {
+     "id": "spatial",
+     "name": "spatial",
+     "kind": "property",
+     "spec": "https://drafts.csswg.org/css-spatial-1/#propdef-spatial",
+     "extended": [],
+     "syntax": "none | page | portal",
+     "prose": null,
+     "definition": {
+      "initial": "none",
+      "appliesTo": "all elements except internal table elements, internal ruby elements, and inline boxes",
+      "inherited": "no",
+      "percentages": "n/a",
+      "computedValue": "as specified",
+      "canonicalOrder": "per grammar",
+      "animationType": "discrete"
+     },
+     "longhands": [],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": null,
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": false,
+      "standardTrack": true
+     },
+     "support": null,
+     "baseline": null,
+     "example": null,
+     "modern": []
+    },
+    {
+     "id": "z-align-items",
+     "name": "z-align-items",
+     "kind": "property",
+     "spec": "https://drafts.csswg.org/css-spatial-1/#propdef-z-align-items",
+     "extended": [],
+     "syntax": "<overflow-position>? [ normal | front | center | back ] | anchor-origin",
+     "prose": null,
+     "definition": {
+      "initial": "normal",
+      "appliesTo": "all elements",
+      "inherited": "no",
+      "percentages": "n/a",
+      "computedValue": "as specified",
+      "canonicalOrder": "per grammar",
+      "animationType": "discrete"
+     },
+     "longhands": [],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": null,
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": false,
+      "standardTrack": true
+     },
+     "support": null,
+     "baseline": null,
+     "example": null,
+     "modern": []
+    },
+    {
+     "id": "z-align-self",
+     "name": "z-align-self",
+     "kind": "property",
+     "spec": "https://drafts.csswg.org/css-spatial-1/#propdef-z-align-self",
+     "extended": [],
+     "syntax": "auto | <overflow-position>? [ normal | front | center | back ] | anchor-origin",
+     "prose": null,
+     "definition": {
+      "initial": "auto",
+      "appliesTo": "spatially positioned boxes",
+      "inherited": "no",
+      "percentages": "n/a",
+      "computedValue": "as specified",
+      "canonicalOrder": "per grammar",
+      "animationType": "discrete"
+     },
+     "longhands": [],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": null,
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": false,
+      "standardTrack": true
+     },
+     "support": null,
+     "baseline": null,
+     "example": null,
+     "modern": []
+    },
+    {
+     "id": "at-environment-map",
+     "name": "@environment-map",
+     "kind": "at-rule",
+     "spec": "https://drafts.csswg.org/css-spatial-1/#at-ruledef-environment-map",
+     "extended": [],
+     "syntax": "@environment-map { <declaration-list> }",
+     "prose": "Environment maps are named and defined using the @environment-map at-rule, which contains a list of environment map descriptor declarations. Its syntax is as follows:",
+     "definition": null,
+     "longhands": [],
+     "legacyAliasOf": null,
+     "descriptors": [
+      {
+       "name": "format",
+       "href": "https://drafts.csswg.org/css-spatial-1/#descdef-environment-map-format",
+       "initial": "equirectangular",
+       "syntax": "equirectangular | cube"
+      },
+      {
+       "name": "src",
+       "href": "https://drafts.csswg.org/css-spatial-1/#descdef-environment-map-src",
+       "initial": "N/A",
+       "syntax": "<image>{1,6}"
+      }
+     ],
+     "for": [],
+     "compat": null,
+     "mdn": null,
+     "status": {
+      "deprecated": false,
+      "experimental": false,
+      "standardTrack": true
+     },
+     "support": null,
+     "baseline": null,
+     "example": null,
      "modern": []
     }
    ]
@@ -51326,9 +52596,9 @@
       "chrome": "109",
       "edge": "109",
       "firefox": "137",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "109",
-      "safari_ios": "No"
+      "safari_ios": "27.3"
      },
      "baseline": {
       "feature": "hyphenate-limit-chars",
@@ -51401,22 +52671,40 @@
      "descriptors": [],
      "for": [],
      "compat": "css.properties.hyphenate-limit-lines",
-     "mdn": null,
+     "mdn": {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/hyphenate-limit-lines",
+      "summary": "The <strong><code>hyphenate-limit-lines</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property specifies the maximum number of consecutive hyphenated lines in an element."
+     },
      "status": {
       "deprecated": false,
       "experimental": true,
       "standardTrack": true
      },
      "support": {
-      "chrome": "No",
+      "chrome": "16 (-webkit- prefix), removed in 30",
       "edge": "No",
       "firefox": "No",
-      "safari": "Preview",
-      "chrome_android": "No",
-      "safari_ios": "No"
+      "safari": "27.3",
+      "chrome_android": "18 (-webkit- prefix), removed in 30",
+      "safari_ios": "27.3"
      },
-     "baseline": null,
-     "example": null,
+     "baseline": {
+      "feature": "hyphenate-limit-lines",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
+     "example": {
+      "html": "<section id=\"default-example\">\n  <p id=\"example-element\" lang=\"en\">\n    The word supercalifragilisticexpialidocious is a mouthful of nonsensical\n    syllables.\n  </p>\n</section>",
+      "css": "#example-element {\n  border: 2px dashed #aaa;\n  font-size: 1.5rem;\n  text-align: left;\n  width: 11rem;\n  hyphens: auto;\n}",
+      "js": null,
+      "choices": [
+       "hyphenate-limit-lines: no-limit;",
+       "hyphenate-limit-lines: 2;",
+       "hyphenate-limit-lines: 1;",
+       "hyphenate-limit-lines: 0;"
+      ]
+     },
      "modern": []
     },
     {
@@ -51989,6 +53277,54 @@
      ]
     },
     {
+     "id": "text-autospace-size",
+     "name": "text-autospace-size",
+     "kind": "property",
+     "spec": "https://drafts.csswg.org/css-text-4/#propdef-text-autospace-size",
+     "extended": [],
+     "syntax": "<number [0,∞]>",
+     "prose": null,
+     "definition": {
+      "initial": "0.125",
+      "appliesTo": "text",
+      "inherited": "yes",
+      "percentages": "N/A",
+      "computedValue": "the specified number",
+      "canonicalOrder": "per grammar",
+      "animationType": "by computed value type"
+     },
+     "longhands": [],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": "css.properties.text-autospace-size",
+     "mdn": {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-autospace-size",
+      "summary": "The <strong><code>text-autospace-size</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property sets the size of space that the <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-autospace\"><code>text-autospace</code></a> property adds between Chinese/Japanese/Korean (CJK) characters and non-CJK letters and numbers."
+     },
+     "status": {
+      "deprecated": false,
+      "experimental": true,
+      "standardTrack": true
+     },
+     "support": {
+      "chrome": "No",
+      "edge": "No",
+      "firefox": "Preview",
+      "safari": "No",
+      "chrome_android": "No",
+      "safari_ios": "No"
+     },
+     "baseline": null,
+     "example": {
+      "html": "<p lang=\"zh\">HTML超文本标记语言</p>\n<p lang=\"zh\" class=\"wide\">HTML超文本标记语言</p>",
+      "css": "p {\n  margin: 0;\n  text-autospace: normal;\n  font: 2rem sans-serif;\n}\n.wide {\n  text-autospace-size: 0.25;\n}\n\n@supports not (text-autospace-size: 0.25) {\n  body::before {\n    content: \"Your browser does not support the text-autospace-size property.\";\n    font-family: sans-serif;\n    background-color: wheat;\n    padding: 1rem 0;\n    text-align: center;\n  }\n}",
+      "js": null,
+      "choices": null
+     },
+     "modern": []
+    },
+    {
      "id": "text-fit",
      "name": "text-fit",
      "kind": "property",
@@ -52243,7 +53579,7 @@
       "appliesTo": "text",
       "inherited": "yes",
       "percentages": "N/A",
-      "computedValue": "specified keyword(s)",
+      "computedValue": "the keyword auto, the keyword trim-all, or three keywords, one per controlled position (start, adjacent, end)",
       "canonicalOrder": "per grammar",
       "animationType": "discrete"
      },
@@ -52680,11 +54016,16 @@
       "chrome": "No",
       "edge": "No",
       "firefox": "No",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "No",
       "safari_ios": "No"
      },
-     "baseline": null,
+     "baseline": {
+      "feature": "white-space-trim",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -52953,7 +54294,10 @@
      "descriptors": [],
      "for": [],
      "compat": "css.properties.wrap-inside",
-     "mdn": null,
+     "mdn": {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/wrap-inside",
+      "summary": "The <strong><code>wrap-inside</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property specifies whether line breaks are allowed inside an inline box, or should be avoided if possible."
+     },
      "status": {
       "deprecated": false,
       "experimental": true,
@@ -52963,12 +54307,25 @@
       "chrome": "No",
       "edge": "No",
       "firefox": "No",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "No",
       "safari_ios": "No"
      },
-     "baseline": null,
-     "example": null,
+     "baseline": {
+      "feature": "wrap-inside",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
+     "example": {
+      "html": "<section id=\"default-example\">\n  <p>\n    The conference takes place on\n    <span id=\"example-element\">Saturday 14 November</span> in the main hall.\n  </p>\n</section>",
+      "css": "p {\n  border: 2px dashed #999999;\n  font-size: 1.5rem;\n  text-align: left;\n  width: 20ch;\n}\n\n#example-element {\n  background-color: rgba(255, 193, 7, 0.3);\n}",
+      "js": null,
+      "choices": [
+       "wrap-inside: auto;",
+       "wrap-inside: avoid;"
+      ]
+     },
      "modern": []
     }
    ]
@@ -53141,11 +54498,16 @@
       "chrome": "157",
       "edge": "157",
       "firefox": "146",
-      "safari": "Preview",
+      "safari": "27.3",
       "chrome_android": "157",
-      "safari_ios": "No"
+      "safari_ios": "27.3"
      },
-     "baseline": null,
+     "baseline": {
+      "feature": "text-decoration-inset",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": {
       "html": "<section id=\"default-example\">\n  <p id=\"example-element\">Karmadrome</p>\n</section>",
       "css": "#example-element {\n  font: 2.5em sans-serif;\n  text-decoration: underline 0.3em limegreen;\n}",
@@ -53158,7 +54520,9 @@
        "text-decoration-inset: -2ex 10vw;"
       ]
      },
-     "modern": []
+     "modern": [
+      "text-decoration-inset"
+     ]
     },
     {
      "id": "text-decoration-line",
@@ -53430,7 +54794,7 @@
       "standardTrack": true
      },
      "support": {
-      "chrome": "155",
+      "chrome": "155 (flag)",
       "edge": "No",
       "firefox": "No",
       "safari": "No",
@@ -53444,9 +54808,7 @@
       "highDate": null
      },
      "example": null,
-     "modern": [
-      "text-decoration-skip-spaces"
-     ]
+     "modern": []
     },
     {
      "id": "text-decoration-style",
@@ -56137,65 +57499,10 @@
    "title": "CSS Values and Units",
    "spec": "https://drafts.csswg.org/css-values/",
    "release": {
-    "url": "https://www.w3.org/TR/css-values-5/",
+    "url": "https://www.w3.org/TR/css-values-4/",
     "status": "Working Draft"
    },
    "features": [
-    {
-     "id": "interpolate-size",
-     "name": "interpolate-size",
-     "kind": "property",
-     "spec": "https://drafts.csswg.org/css-values-5/#propdef-interpolate-size",
-     "extended": [],
-     "syntax": "numeric-only | allow-keywords",
-     "prose": null,
-     "definition": {
-      "initial": "numeric-only",
-      "appliesTo": "all elements",
-      "inherited": "yes",
-      "percentages": "n/a",
-      "computedValue": "as specified",
-      "canonicalOrder": "per grammar",
-      "animationType": "not animatable"
-     },
-     "longhands": [],
-     "legacyAliasOf": null,
-     "descriptors": [],
-     "for": [],
-     "compat": "css.properties.interpolate-size",
-     "mdn": {
-      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/interpolate-size",
-      "summary": "The <strong><code>interpolate-size</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> property allows you to enable <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations\">animations</a> and <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions\">transitions</a> between a <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length-percentage\"><code>&lt;length-percentage&gt;</code></a> value and an <a href=\"https://developer.mozilla.org/en-US/docs/Glossary/intrinsic_size\">intrinsic size</a>, <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/fit-content\"><code>fit-content</code></a>, or <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/max-content\"><code>max-content</code></a>."
-     },
-     "status": {
-      "deprecated": false,
-      "experimental": true,
-      "standardTrack": true
-     },
-     "support": {
-      "chrome": "129",
-      "edge": "129",
-      "firefox": "No",
-      "safari": "No",
-      "chrome_android": "129",
-      "safari_ios": "No"
-     },
-     "baseline": {
-      "feature": "interpolate-size",
-      "status": false,
-      "lowDate": null,
-      "highDate": null
-     },
-     "example": {
-      "html": "<section tabindex=\"0\">\n  <header>\n    <h2>Tanuki</h2>\n  </header>\n  <main>\n    <p>Tanuki is the silent phantom of MDN.</p>\n    <ul>\n      <li><strong>Height</strong>: 3.03m</li>\n      <li><strong>Weight</strong>: 160kg</li>\n      <li><strong>Tech Fu</strong>: 7</li>\n      <li><strong>Bad Jokes</strong>: 9</li>\n    </ul>\n  </main>\n</section>",
-      "css": "* {\n  box-sizing: border-box;\n}\n\nsection {\n  font-family: \"Helvetica\", \"Arial\", sans-serif;\n  width: 175px;\n  border-radius: 5px;\n  background: #eeeeee;\n  box-shadow:\n    inset 1px 1px 4px rgb(255 255 255 / 0.5),\n    inset -1px -1px 4px rgb(0 0 0 / 0.5);\n}\n\nheader {\n  padding: 0.7rem;\n  border-bottom: 2px solid #cccccc;\n}\n\nmain {\n  padding: 10px;\n}\n\nh2 {\n  margin: 0;\n  font-weight: normal;\n  font-size: 1.1rem;\n  text-align: center;\n  letter-spacing: 1px;\n}\n\np,\nli {\n  font-size: 0.8rem;\n  line-height: 1.5;\n}\n\np {\n  margin-top: 0;\n}\n\n:root {\n  interpolate-size: allow-keywords;\n}\n\nsection {\n  height: 2.5rem;\n  overflow: hidden;\n  transition: height ease 1s;\n}\n\nsection:hover,\nsection:focus {\n  height: max-content;\n}",
-      "js": null,
-      "choices": null
-     },
-     "modern": [
-      "interpolate-size"
-     ]
-    },
     {
      "id": "fn-abs",
      "name": "abs()",
@@ -56511,64 +57818,24 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.types.calc-mix",
      "mdn": null,
-     "status": {
-      "deprecated": false,
-      "experimental": false,
-      "standardTrack": true
-     },
-     "support": null,
-     "baseline": null,
-     "example": null,
-     "modern": []
-    },
-    {
-     "id": "fn-calc-size",
-     "name": "calc-size()",
-     "kind": "function",
-     "spec": "https://drafts.csswg.org/css-values-5/#funcdef-calc-size",
-     "extended": [],
-     "syntax": "calc-size( <calc-size-basis>, <calc-sum> )",
-     "prose": "The calc-size() function allows math and transition/animation to be performed on these sizes in a safe, well-defined way. Its syntax is as follows:",
-     "definition": null,
-     "longhands": [],
-     "legacyAliasOf": null,
-     "descriptors": [],
-     "for": [],
-     "compat": "css.types.calc-size",
-     "mdn": {
-      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/calc-size",
-      "summary": "The <strong><code>calc-size()</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Functions\">function</a> allows you to perform calculations on <a href=\"https://developer.mozilla.org/en-US/docs/Glossary/intrinsic_size\">intrinsic size</a> values such as <code>auto</code>, <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/fit-content\"><code>fit-content</code></a>, and <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/max-content\"><code>max-content</code></a>; this is not supported by the regular <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/calc\"><code>calc()</code></a> function."
-     },
      "status": {
       "deprecated": false,
       "experimental": true,
       "standardTrack": true
      },
      "support": {
-      "chrome": "129",
-      "edge": "129",
+      "chrome": "No",
+      "edge": "No",
       "firefox": "No",
-      "safari": "No",
-      "chrome_android": "129",
-      "safari_ios": "No"
+      "safari": "27.3",
+      "chrome_android": "No",
+      "safari_ios": "27.3"
      },
-     "baseline": {
-      "feature": "calc-size",
-      "status": false,
-      "lowDate": null,
-      "highDate": null
-     },
-     "example": {
-      "html": "<section>\n  <h2>Favorite quote</h2>\n\n  <p>\n    Fashion is something so ugly it has to be changed every fifteen minutes.\n  </p>\n</section>",
-      "css": "* {\n  box-sizing: border-box;\n}\n\nsection {\n  font-family: \"Helvetica\", \"Arial\", sans-serif;\n  border: 1px solid black;\n}\n\nh2 {\n  margin: 0;\n  font-weight: normal;\n  font-size: 1.1rem;\n  text-align: center;\n  letter-spacing: 1px;\n}\n\np {\n  font-size: 0.8rem;\n}\n\nsection {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: center;\n\n  width: calc-size(fit-content, size + 6rem);\n  height: calc-size(auto, size * 2);\n}",
-      "js": null,
-      "choices": null
-     },
-     "modern": [
-      "calc-size"
-     ]
+     "baseline": null,
+     "example": null,
+     "modern": []
     },
     {
      "id": "fn-calc",
@@ -56933,15 +58200,27 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.types.ident",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
-     "baseline": null,
+     "support": {
+      "chrome": "No",
+      "edge": "No",
+      "firefox": "No",
+      "safari": "27.3",
+      "chrome_android": "No",
+      "safari_ios": "27.3"
+     },
+     "baseline": {
+      "feature": "ident-function",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -56965,16 +58244,16 @@
      },
      "status": {
       "deprecated": false,
-      "experimental": true,
+      "experimental": false,
       "standardTrack": true
      },
      "support": {
       "chrome": "137",
       "edge": "137",
       "firefox": "No",
-      "safari": "No",
+      "safari": "27.3",
       "chrome_android": "137",
-      "safari_ios": "No"
+      "safari_ios": "27.3"
      },
      "baseline": {
       "feature": "if",
@@ -57006,14 +58285,21 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.types.inherit",
      "mdn": null,
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
+     "support": {
+      "chrome": "No",
+      "edge": "No",
+      "firefox": "No",
+      "safari": "27.3",
+      "chrome_android": "No",
+      "safari_ios": "27.3"
+     },
      "baseline": null,
      "example": null,
      "modern": []
@@ -57248,9 +58534,9 @@
      },
      "baseline": {
       "feature": "round-mod-rem",
-      "status": "low",
+      "status": "high",
       "lowDate": "2024-05-17",
-      "highDate": null
+      "highDate": "2026-11-17"
      },
      "example": null,
      "modern": [
@@ -57365,7 +58651,10 @@
      "descriptors": [],
      "for": [],
      "compat": "css.types.random-item",
-     "mdn": null,
+     "mdn": {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random-item",
+      "summary": "The <strong><code>random-item()</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Functions\">function</a> picks one value at random from a list of values, and uses it in a property value."
+     },
      "status": {
       "deprecated": false,
       "experimental": true,
@@ -57374,13 +58663,23 @@
      "support": {
       "chrome": "No",
       "edge": "No",
-      "firefox": "No",
-      "safari": "Preview",
+      "firefox": "Preview",
+      "safari": "27.3",
       "chrome_android": "No",
-      "safari_ios": "No"
+      "safari_ios": "27.3"
      },
-     "baseline": null,
-     "example": null,
+     "baseline": {
+      "feature": "random-item",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
+     "example": {
+      "html": "<div class=\"box\"></div>\n<div class=\"box\"></div>\n<div class=\"box\"></div>\n<div class=\"box\"></div>",
+      "css": "body {\n  display: flex;\n  gap: 1rem;\n}\n\n.box {\n  width: 60px;\n  height: 60px;\n  background-color: random-item(\n    auto,\n    tomato,\n    gold,\n    mediumseagreen,\n    royalblue,\n    orchid\n  );\n}\n\n@supports not (color: random-item(auto, red, blue)) {\n  body::before {\n    content: \"Your browser doesn't support the random-item() function.\";\n  }\n}",
+      "js": null,
+      "choices": null
+     },
      "modern": []
     },
     {
@@ -57409,7 +58708,7 @@
      "support": {
       "chrome": "156",
       "edge": "156",
-      "firefox": "Preview",
+      "firefox": "161",
       "safari": "26.2",
       "chrome_android": "156",
       "safari_ios": "26.2"
@@ -57490,9 +58789,9 @@
      },
      "baseline": {
       "feature": "round-mod-rem",
-      "status": "low",
+      "status": "high",
       "lowDate": "2024-05-17",
-      "highDate": null
+      "highDate": "2026-11-17"
      },
      "example": null,
      "modern": [
@@ -57532,9 +58831,9 @@
      },
      "baseline": {
       "feature": "round-mod-rem",
-      "status": "low",
+      "status": "high",
       "lowDate": "2024-05-17",
-      "highDate": null
+      "highDate": "2026-11-17"
      },
      "example": {
       "html": "<div class=\"box box-1\">height: 100px</div>\n<div class=\"box box-2\">up 101px (125px)</div>\n<div class=\"box box-3\">down 122px (100px)</div>\n<div class=\"box box-4\">to-zero 120px (100px)</div>\n<div class=\"box box-5\">nearest 117px (125px)</div>",
@@ -57974,7 +59273,7 @@
      "compat": "css.types.angle-percentage",
      "mdn": {
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/angle-percentage",
-      "summary": "The <strong><code>&lt;angle-percentage&gt;</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Data_types\">data type</a> represents a value that can be either an <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/angle\"><code>angle</code></a> or a <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/percentage\"><code>percentage</code></a>."
+      "summary": "The <strong><code>&lt;angle-percentage&gt;</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Data_types\">data type</a> represents a value that can be either an <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/angle\"><code>angle</code></a> or a <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/percentage\"><code>percentage</code></a>, with percentage values resolving to angles."
      },
      "status": {
       "deprecated": false,
@@ -58014,7 +59313,7 @@
      "compat": "css.types.angle",
      "mdn": {
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/angle",
-      "summary": "The <strong><code>&lt;angle&gt;</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Data_types\">data type</a> represents an angle value expressed in degrees, gradians, radians, or turns. It is used, for example, in <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient\"><code>gradient</code></a>s and in some <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform\"><code>transform</code></a> functions."
+      "summary": "The <strong><code>&lt;angle&gt;</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Data_types\">data type</a> represents an angle value expressed in degrees, gradians, radians, or turns."
      },
      "status": {
       "deprecated": false,
@@ -58288,18 +59587,30 @@
      "legacyAliasOf": null,
      "descriptors": [],
      "for": [],
-     "compat": null,
+     "compat": "css.types.ident",
      "mdn": {
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/ident",
       "summary": "The <strong><code>&lt;ident&gt;</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Data_types\">data type</a> denotes an arbitrary unquoted string of characters used as an <a href=\"https://developer.mozilla.org/en-US/docs/Glossary/identifier\">identifier</a>."
      },
      "status": {
       "deprecated": false,
-      "experimental": false,
+      "experimental": true,
       "standardTrack": true
      },
-     "support": null,
-     "baseline": null,
+     "support": {
+      "chrome": "No",
+      "edge": "No",
+      "firefox": "No",
+      "safari": "27.3",
+      "chrome_android": "No",
+      "safari_ios": "27.3"
+     },
+     "baseline": {
+      "feature": "ident-function",
+      "status": false,
+      "lowDate": null,
+      "highDate": null
+     },
      "example": null,
      "modern": []
     },
@@ -58568,6 +59879,34 @@
      "modern": []
     },
     {
+     "id": "type-random-key",
+     "name": "<random-key>",
+     "kind": "type",
+     "spec": "https://drafts.csswg.org/css-values-5/#typedef-random-key",
+     "extended": [],
+     "syntax": "auto | <random-cache-key> | fixed <number [0,1]>",
+     "prose": null,
+     "definition": null,
+     "longhands": [],
+     "legacyAliasOf": null,
+     "descriptors": [],
+     "for": [],
+     "compat": null,
+     "mdn": {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random-key",
+      "summary": "The <strong><code>&lt;random-key&gt;</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Data_types\">data type</a> represents a seed value that controls the sharing of random base values, or <em>seeds</em>, within a document."
+     },
+     "status": {
+      "deprecated": false,
+      "experimental": false,
+      "standardTrack": true
+     },
+     "support": null,
+     "baseline": null,
+     "example": null,
+     "modern": []
+    },
+    {
      "id": "type-ratio",
      "name": "<ratio>",
      "kind": "type",
@@ -58663,7 +60002,7 @@
      "compat": "css.types.string",
      "mdn": {
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/string",
-      "summary": "The <strong><code>&lt;string&gt;</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Data_types\">data type</a> represents a sequence of characters. Strings are used in numerous CSS properties, such as <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/content\"><code>content</code></a>, <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-palette-values/font-family\"><code>font-family</code></a>, and <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/quotes\"><code>quotes</code></a>."
+      "summary": "The <strong><code>&lt;string&gt;</code></strong> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\">CSS</a> <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/Data_types\">data type</a> represents a sequence of characters. Strings are used in numerous CSS properties, such as <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/content\"><code>content</code></a>, <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face/font-family\"><code>font-family</code></a>, and <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/quotes\"><code>quotes</code></a>."
      },
      "status": {
       "deprecated": false,
@@ -58792,7 +60131,12 @@
       "lowDate": "2016-09-20",
       "highDate": "2019-03-20"
      },
-     "example": null,
+     "example": {
+      "html": "<p>This has a background image</p>",
+      "css": "p {\n  font: 2rem sans-serif;\n  border: 1px dashed;\n\n  background-image: url(\"data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%3E%3Cpath%20d%3D'M5%2C100L100%2C100%20L100%2C5L5%2C5z'%20fill%3D'pink'%2F%3E%3C%2Fsvg%3E\");\n}",
+      "js": null,
+      "choices": null
+     },
      "modern": []
     }
    ]
@@ -59051,7 +60395,7 @@
      "support": {
       "chrome": "126",
       "edge": "126",
-      "firefox": "No",
+      "firefox": "162",
       "safari": "18.2",
       "chrome_android": "126",
       "safari_ios": "18.2"
@@ -59456,9 +60800,9 @@
      },
      "baseline": {
       "feature": "zoom",
-      "status": "low",
+      "status": "high",
       "lowDate": "2024-05-14",
-      "highDate": null
+      "highDate": "2026-11-14"
      },
      "example": {
       "html": "<p class=\"small\">Small</p>\n<p class=\"normal\">Normal</p>\n<p class=\"big\">Big</p>",
@@ -60010,43 +61354,50 @@
  ],
  "modern": [
   {
-   "id": "scroll-driven-animations",
-   "name": "Scroll-driven animations",
-   "description": "The <code>animation-timeline</code>, <code>scroll-timeline</code>, and <code>view-timeline</code> CSS properties advance animations based on the user's scroll position.",
-   "group": "Scrolling",
+   "id": "css-typed-om",
+   "name": "CSS typed object model",
+   "description": "The <code>CSSStyleValue</code> and its subclasses represent CSS values as distinct types instead of only strings. Also known as typed OM.",
+   "group": "CSS object models",
    "spec": [
-    "https://drafts.csswg.org/scroll-animations-1/"
+    "https://drafts.css-houdini.org/css-typed-om-1/"
    ],
    "status": "low",
-   "lowDate": "2026-10-27",
+   "lowDate": "2026-11-24",
    "highDate": null,
-   "since": "2026-10-27",
+   "since": "2026-11-24",
    "support": {
-    "chrome": "115",
-    "edge": "115",
-    "firefox": "159",
-    "safari": "26",
-    "chrome_android": "115",
-    "safari_ios": "26"
+    "chrome": "66",
+    "edge": "79",
+    "firefox": "161",
+    "safari": "16.4",
+    "chrome_android": "66",
+    "safari_ios": "16.4"
    },
-   "keys": [
-    "animation-range",
-    "animation-range-end",
-    "animation-range-start",
-    "animation-timeline",
-    "fn-scroll",
-    "fn-view",
-    "animation",
-    "scroll-timeline",
-    "scroll-timeline-axis",
-    "scroll-timeline-name",
-    "timeline-scope",
-    "view-timeline",
-    "view-timeline-axis",
-    "view-timeline-inset",
-    "view-timeline-name"
+   "keys": [],
+   "exampleOf": null
+  },
+  {
+   "id": "numeric-factory-functions",
+   "name": "Numeric factory functions",
+   "description": "The numeric factory functions, such as <code>CSS.px()</code> or <code>CSS.kHz()</code>, return a <code>CSSUnitValue</code> representing a CSS number value (as in <code>12px</code> or <code>440kHz</code>).",
+   "group": "CSS object models",
+   "spec": [
+    "https://drafts.css-houdini.org/css-typed-om-1/#numeric-factory"
    ],
-   "exampleOf": "animation-range"
+   "status": "low",
+   "lowDate": "2026-11-24",
+   "highDate": null,
+   "since": "2026-11-24",
+   "support": {
+    "chrome": "66",
+    "edge": "79",
+    "firefox": "161",
+    "safari": "16.4",
+    "chrome_android": "66",
+    "safari_ios": "16.4"
+   },
+   "keys": [],
+   "exampleOf": null
   },
   {
    "id": "random-function",
@@ -60059,13 +61410,13 @@
    "status": false,
    "lowDate": null,
    "highDate": null,
-   "since": "2026-10-20",
+   "since": "2026-11-24",
    "support": {
-    "chrome": "No",
-    "edge": "No",
-    "firefox": "No",
+    "chrome": "156",
+    "edge": "156",
+    "firefox": "161",
     "safari": "No",
-    "chrome_android": "No",
+    "chrome_android": "156",
     "safari_ios": "No"
    },
    "keys": [
@@ -60074,155 +61425,69 @@
    "exampleOf": "fn-random"
   },
   {
-   "id": "margin-trim",
-   "name": "margin-trim",
-   "description": "The <code>margin-trim</code> CSS property removes the margins of child elements when they meet the edges of the container.",
-   "group": "CSS",
+   "id": "media-pseudos",
+   "name": "Media element pseudo-classes",
+   "description": "The <code>:playing</code>, <code>:paused</code>, <code>:seeking</code>, <code>:buffering</code>, <code>:stalled</code>, <code>:muted</code>, and <code>:volume-locked</code> CSS pseudo-classes match <code>&#x3C;audio></code> and <code>&#x3C;video></code> elements based on their state.",
+   "group": "Media elements",
    "spec": [
-    "https://drafts.csswg.org/css-box-4/#margin-trim"
-   ],
-   "status": false,
-   "lowDate": null,
-   "highDate": null,
-   "since": "2026-10-06",
-   "support": {
-    "chrome": "No",
-    "edge": "No",
-    "firefox": "No",
-    "safari": "16.4",
-    "chrome_android": "No",
-    "safari_ios": "16.4"
-   },
-   "keys": [
-    "margin-trim"
-   ],
-   "exampleOf": null
-  },
-  {
-   "id": "symbols-function",
-   "name": "symbols()",
-   "description": "The <code>symbols()</code> CSS function defines counter styles as a value of properties such as <code>list-style</code>. It's an inline alternative to the <code>@counter-style</code> CSS at-rule.",
-   "group": "Lists",
-   "spec": [
-    "https://drafts.csswg.org/css-counter-styles-3/#symbols-function"
-   ],
-   "status": false,
-   "lowDate": null,
-   "highDate": null,
-   "since": "2026-10-06",
-   "support": {
-    "chrome": "155",
-    "edge": "155",
-    "firefox": "35",
-    "safari": "No",
-    "chrome_android": "155",
-    "safari_ios": "No"
-   },
-   "keys": [
-    "fn-symbols",
-    "list-style"
-   ],
-   "exampleOf": "list-style"
-  },
-  {
-   "id": "text-decoration-skip-spaces",
-   "name": "text-decoration-skip-spaces",
-   "description": "The <code>text-decoration-skip-spaces</code> CSS property sets whether text decoration lines (such as underlines and overlines) skip over whitespace characters. You can use this to prevent decorations from being drawn under spaces, which is sometimes more visually appealing.",
-   "group": "Text",
-   "spec": [
-    "https://drafts.csswg.org/css-text-decor-4/#text-decoration-skip-spaces-property"
-   ],
-   "status": false,
-   "lowDate": null,
-   "highDate": null,
-   "since": "2026-10-06",
-   "support": {
-    "chrome": "155",
-    "edge": "No",
-    "firefox": "No",
-    "safari": "No",
-    "chrome_android": "No",
-    "safari_ios": "No"
-   },
-   "keys": [
-    "text-decoration-skip-spaces"
-   ],
-   "exampleOf": null
-  },
-  {
-   "id": "supports-at-rule",
-   "name": "at-rule()",
-   "description": "The <code>at-rule()</code> function, when used with <code>@supports</code>, checks if a CSS at-rule is supported. For example <code>@supports at-rule(@starting-style)</code> checks if the <code>@starting-style</code> at-rule is supported.",
-   "group": "CSS",
-   "spec": [
-    "https://drafts.csswg.org/css-conditional-5/#typedef-supports-at-rule-fn"
-   ],
-   "status": false,
-   "lowDate": null,
-   "highDate": null,
-   "since": "2026-09-29",
-   "support": {
-    "chrome": "148",
-    "edge": "148",
-    "firefox": "157",
-    "safari": "No",
-    "chrome_android": "148",
-    "safari_ios": "No"
-   },
-   "keys": [
-    "at-supports"
-   ],
-   "exampleOf": "at-supports"
-  },
-  {
-   "id": "frame-sizing",
-   "name": "Responsive iframes",
-   "description": "The <code>frame-sizing</code> CSS property sets the size of an <code>&#x3C;iframe></code> element to that of it contents, to avoid scrolling in the iframe. Embedded documents allow this with the <code>&#x3C;meta name=\"responsive-embedded-sizing\"></code> element and request resizing in the embedding page by calling <code>window.requestResize()</code>.",
-   "group": null,
-   "spec": [
-    "https://drafts.csswg.org/css-sizing-4/#propdef-frame-sizing"
-   ],
-   "status": false,
-   "lowDate": null,
-   "highDate": null,
-   "since": "2026-09-22",
-   "support": {
-    "chrome": "154",
-    "edge": "154",
-    "firefox": "No",
-    "safari": "No",
-    "chrome_android": "154",
-    "safari_ios": "No"
-   },
-   "keys": [
-    "frame-sizing"
-   ],
-   "exampleOf": "frame-sizing"
-  },
-  {
-   "id": "alpha",
-   "name": "alpha()",
-   "description": "The <code>alpha()</code> CSS function computes a relative color value by adjusting the opacity of an origin color.",
-   "group": "Color types",
-   "spec": [
-    "https://drafts.csswg.org/css-color-5/#relative-alpha"
+    "https://drafts.csswg.org/selectors-4/#resource-pseudos",
+    "https://html.spec.whatwg.org/multipage/semantics-other.html#pseudo-classes"
    ],
    "status": "low",
-   "lowDate": "2026-09-14",
+   "lowDate": "2026-11-19",
    "highDate": null,
-   "since": "2026-09-14",
+   "since": "2026-11-19",
    "support": {
-    "chrome": "152",
-    "edge": "152",
-    "firefox": "155",
-    "safari": "27",
-    "chrome_android": "152",
-    "safari_ios": "27"
+    "chrome": "158",
+    "edge": "158",
+    "firefox": "150",
+    "safari": "15.4",
+    "chrome_android": "158",
+    "safari_ios": "15.4"
    },
    "keys": [
-    "fn-alpha"
+    "sel-buffering",
+    "sel-muted",
+    "sel-paused",
+    "sel-playing",
+    "sel-seeking",
+    "sel-stalled",
+    "sel-volume-locked"
    ],
-   "exampleOf": "fn-alpha"
+   "exampleOf": null
+  },
+  {
+   "id": "flow-start-flow-end",
+   "name": "flow-start and flow-end",
+   "description": "The <code>flow-start</code> and <code>flow-end</code> CSS alignment values (as in <code>justify-items: flow-start</code> or <code>align-self: flow-end</code>) align items to the stacking axis (in grid lanes layouts) or the flex direction (in flexbox layouts), where placement begins and ends. In other contexts, the values behave as <code>start</code> and <code>end</code>.",
+   "group": "Layout",
+   "spec": [
+    "https://drafts.csswg.org/css-align-3/#valdef-self-position-flow-start"
+   ],
+   "status": false,
+   "lowDate": null,
+   "highDate": null,
+   "since": "2026-11-17",
+   "support": {
+    "chrome": "158",
+    "edge": "158",
+    "firefox": "No",
+    "safari": "No",
+    "chrome_android": "158",
+    "safari_ios": "No"
+   },
+   "keys": [
+    "align-content",
+    "align-items",
+    "align-self",
+    "justify-content",
+    "justify-items",
+    "justify-self",
+    "place-content",
+    "place-items",
+    "place-self"
+   ],
+   "exampleOf": "align-content"
   },
   {
    "id": "anchor-positioning",
@@ -60235,13 +61500,13 @@
    "status": false,
    "lowDate": null,
    "highDate": null,
-   "since": "2026-09-14",
+   "since": "2026-11-03",
    "support": {
-    "chrome": "No",
-    "edge": "No",
+    "chrome": "157",
+    "edge": "157",
     "firefox": "No",
     "safari": "27",
-    "chrome_android": "No",
+    "chrome_android": "157",
     "safari_ios": "27"
    },
    "keys": [
@@ -60298,6 +61563,323 @@
     "fn-anchor-size"
    ],
    "exampleOf": "at-position-try"
+  },
+  {
+   "id": "text-decoration-inset",
+   "name": "text-decoration-inset",
+   "description": "The <code>text-decoration-inset</code> CSS property offsets the start and end point of a text decoration. You can use this to shorten, lengthen, or shift the position of an underline, overline, or line-through.",
+   "group": "Text",
+   "spec": [
+    "https://drafts.csswg.org/css-text-decor-4/#text-decoration-inset-property"
+   ],
+   "status": false,
+   "lowDate": null,
+   "highDate": null,
+   "since": "2026-11-03",
+   "support": {
+    "chrome": "157",
+    "edge": "157",
+    "firefox": "146",
+    "safari": "No",
+    "chrome_android": "157",
+    "safari_ios": "No"
+   },
+   "keys": [
+    "text-decoration-inset"
+   ],
+   "exampleOf": "text-decoration-inset"
+  },
+  {
+   "id": "scroll-driven-animations",
+   "name": "Scroll-driven animations",
+   "description": "The <code>animation-timeline</code>, <code>scroll-timeline</code>, and <code>view-timeline</code> CSS properties advance animations based on the user's scroll position.",
+   "group": "Scrolling",
+   "spec": [
+    "https://drafts.csswg.org/scroll-animations-1/"
+   ],
+   "status": "low",
+   "lowDate": "2026-10-27",
+   "highDate": null,
+   "since": "2026-10-27",
+   "support": {
+    "chrome": "115",
+    "edge": "115",
+    "firefox": "159",
+    "safari": "26",
+    "chrome_android": "115",
+    "safari_ios": "26"
+   },
+   "keys": [
+    "animation-range",
+    "animation-range-end",
+    "animation-range-start",
+    "animation-timeline",
+    "fn-scroll",
+    "fn-view",
+    "animation",
+    "scroll-timeline",
+    "scroll-timeline-axis",
+    "scroll-timeline-name",
+    "timeline-scope",
+    "view-timeline",
+    "view-timeline-axis",
+    "view-timeline-inset",
+    "view-timeline-name"
+   ],
+   "exampleOf": "animation-range"
+  },
+  {
+   "id": "field-content",
+   "name": "::field-content",
+   "description": "The <code>::field-content</code> CSS pseudo-element selects the portion of an <code>&#x3C;input></code> element that contains editable text.",
+   "group": "Selectors",
+   "spec": [
+    "https://drafts.csswg.org/css-forms-1/#selectordef-field-content"
+   ],
+   "status": false,
+   "lowDate": null,
+   "highDate": null,
+   "since": "2026-10-26",
+   "support": {
+    "chrome": "No",
+    "edge": "No",
+    "firefox": "No",
+    "safari": "27.2",
+    "chrome_android": "No",
+    "safari_ios": "No"
+   },
+   "keys": [
+    "sel-pseudo-element-field-content"
+   ],
+   "exampleOf": null
+  },
+  {
+   "id": "grid-lanes",
+   "name": "Grid lanes",
+   "description": "The <code>display: grid-lanes</code> and <code>display: inline-grid-lanes</code> CSS declarations create a layout where items are tightly packed in parallel lanes. Items are placed one by one in the lane that has the most available space. Also known as masonry.",
+   "group": "Layout",
+   "spec": [
+    "https://drafts.csswg.org/css-grid-3/"
+   ],
+   "status": false,
+   "lowDate": null,
+   "highDate": null,
+   "since": "2026-10-26",
+   "support": {
+    "chrome": "No",
+    "edge": "No",
+    "firefox": "No",
+    "safari": "27.2",
+    "chrome_android": "No",
+    "safari_ios": "27.2"
+   },
+   "keys": [
+    "display",
+    "fit-tolerance"
+   ],
+   "exampleOf": "display"
+  },
+  {
+   "id": "navigation-source",
+   "name": ":navigation-source",
+   "description": "The <code>:navigation-source</code> CSS pseudo-class matches the element that triggered the current navigation, such as a link, form, or button.",
+   "group": "Navigation",
+   "spec": [
+    "https://drafts.csswg.org/css-navigation-1/#navigation-source-pseudo-class"
+   ],
+   "status": false,
+   "lowDate": null,
+   "highDate": null,
+   "since": "2026-10-20",
+   "support": {
+    "chrome": "156",
+    "edge": "156",
+    "firefox": "No",
+    "safari": "No",
+    "chrome_android": "156",
+    "safari_ios": "No"
+   },
+   "keys": [
+    "sel-navigation-source"
+   ],
+   "exampleOf": null
+  },
+  {
+   "id": "scroll-snap-type-pair",
+   "name": "scroll-snap-type: pair",
+   "description": "The <code>scroll-snap-type: pair</code> CSS declaration snaps scrolling to a single element in both the X and Y axes. You can use this to snap to scattered points of interest on a 2D plane.",
+   "group": "Scrolling",
+   "spec": [
+    "https://drafts.csswg.org/css-scroll-snap-1/#valdef-scroll-snap-type-pair"
+   ],
+   "status": false,
+   "lowDate": null,
+   "highDate": null,
+   "since": "2026-10-20",
+   "support": {
+    "chrome": "156",
+    "edge": "156",
+    "firefox": "No",
+    "safari": "No",
+    "chrome_android": "156",
+    "safari_ios": "No"
+   },
+   "keys": [
+    "scroll-snap-type"
+   ],
+   "exampleOf": "scroll-snap-type"
+  },
+  {
+   "id": "margin-trim",
+   "name": "margin-trim",
+   "description": "The <code>margin-trim</code> CSS property removes the margins of child elements when they meet the edges of the container.",
+   "group": "CSS",
+   "spec": [
+    "https://drafts.csswg.org/css-box-4/#margin-trim"
+   ],
+   "status": false,
+   "lowDate": null,
+   "highDate": null,
+   "since": "2026-10-06",
+   "support": {
+    "chrome": "155",
+    "edge": "155",
+    "firefox": "No",
+    "safari": "16.4",
+    "chrome_android": "155",
+    "safari_ios": "16.4"
+   },
+   "keys": [
+    "margin-trim"
+   ],
+   "exampleOf": "margin-trim"
+  },
+  {
+   "id": "symbols-function",
+   "name": "symbols()",
+   "description": "The <code>symbols()</code> CSS function defines counter styles as a value of properties such as <code>list-style</code>. It's an inline alternative to the <code>@counter-style</code> CSS at-rule.",
+   "group": "Lists",
+   "spec": [
+    "https://drafts.csswg.org/css-counter-styles-3/#symbols-function"
+   ],
+   "status": false,
+   "lowDate": null,
+   "highDate": null,
+   "since": "2026-10-06",
+   "support": {
+    "chrome": "155",
+    "edge": "155",
+    "firefox": "35",
+    "safari": "No",
+    "chrome_android": "155",
+    "safari_ios": "No"
+   },
+   "keys": [
+    "fn-symbols",
+    "list-style"
+   ],
+   "exampleOf": "list-style"
+  },
+  {
+   "id": "supports-at-rule",
+   "name": "at-rule()",
+   "description": "The <code>at-rule()</code> function, when used with <code>@supports</code>, checks if a CSS at-rule is supported. For example <code>@supports at-rule(@starting-style)</code> checks if the <code>@starting-style</code> at-rule is supported.",
+   "group": "CSS",
+   "spec": [
+    "https://drafts.csswg.org/css-conditional-5/#typedef-supports-at-rule-fn"
+   ],
+   "status": false,
+   "lowDate": null,
+   "highDate": null,
+   "since": "2026-09-29",
+   "support": {
+    "chrome": "148",
+    "edge": "148",
+    "firefox": "157",
+    "safari": "No",
+    "chrome_android": "148",
+    "safari_ios": "No"
+   },
+   "keys": [
+    "at-supports"
+   ],
+   "exampleOf": "at-supports"
+  },
+  {
+   "id": "font-width",
+   "name": "font-width",
+   "description": "The <code>font-width</code> CSS property selects a font face from a font family based on width, either by a keyword such as <code>condensed</code> or a percentage.",
+   "group": "Fonts",
+   "spec": [
+    "https://drafts.csswg.org/css-fonts-4/#font-width-prop"
+   ],
+   "status": false,
+   "lowDate": null,
+   "highDate": null,
+   "since": "2026-09-22",
+   "support": {
+    "chrome": "No",
+    "edge": "No",
+    "firefox": "No",
+    "safari": "18.4",
+    "chrome_android": "No",
+    "safari_ios": "18.4"
+   },
+   "keys": [
+    "at-font-face",
+    "font-width"
+   ],
+   "exampleOf": "at-font-face"
+  },
+  {
+   "id": "frame-sizing",
+   "name": "Responsive iframes",
+   "description": "The <code>frame-sizing</code> CSS property sets the size of an <code>&#x3C;iframe></code> element to that of it contents, to avoid scrolling in the iframe. Embedded documents allow this with the <code>&#x3C;meta name=\"responsive-embedded-sizing\"></code> element and request resizing in the embedding page by calling <code>window.requestResize()</code>.",
+   "group": null,
+   "spec": [
+    "https://drafts.csswg.org/css-sizing-4/#propdef-frame-sizing"
+   ],
+   "status": false,
+   "lowDate": null,
+   "highDate": null,
+   "since": "2026-09-22",
+   "support": {
+    "chrome": "154",
+    "edge": "154",
+    "firefox": "No",
+    "safari": "No",
+    "chrome_android": "154",
+    "safari_ios": "No"
+   },
+   "keys": [
+    "frame-sizing"
+   ],
+   "exampleOf": "frame-sizing"
+  },
+  {
+   "id": "alpha",
+   "name": "alpha()",
+   "description": "The <code>alpha()</code> CSS function computes a relative color value by adjusting the opacity of an origin color.",
+   "group": "Color types",
+   "spec": [
+    "https://drafts.csswg.org/css-color-5/#relative-alpha"
+   ],
+   "status": "low",
+   "lowDate": "2026-09-14",
+   "highDate": null,
+   "since": "2026-09-14",
+   "support": {
+    "chrome": "152",
+    "edge": "152",
+    "firefox": "155",
+    "safari": "27",
+    "chrome_android": "152",
+    "safari_ios": "27"
+   },
+   "keys": [
+    "fn-alpha"
+   ],
+   "exampleOf": "fn-alpha"
   },
   {
    "id": "anchor-positioning-transforms",
@@ -60590,10 +62172,10 @@
    "since": "2026-09-08",
    "support": {
     "chrome": "153",
-    "edge": "No",
+    "edge": "153",
     "firefox": "No",
     "safari": "No",
-    "chrome_android": "No",
+    "chrome_android": "153",
     "safari_ios": "No"
    },
    "keys": [
@@ -60625,32 +62207,6 @@
     "fn-attr"
    ],
    "exampleOf": "fn-attr"
-  },
-  {
-   "id": "font-width",
-   "name": "font-width",
-   "description": "The <code>font-width</code> CSS property selects a font face from a font family based on width, either by a keyword such as <code>condensed</code> or a percentage.",
-   "group": "Fonts",
-   "spec": [
-    "https://drafts.csswg.org/css-fonts-4/#font-width-prop"
-   ],
-   "status": false,
-   "lowDate": null,
-   "highDate": null,
-   "since": "2026-09-01",
-   "support": {
-    "chrome": "No",
-    "edge": "No",
-    "firefox": "No",
-    "safari": "18.4",
-    "chrome_android": "No",
-    "safari_ios": "18.4"
-   },
-   "keys": [
-    "at-font-face",
-    "font-width"
-   ],
-   "exampleOf": "at-font-face"
   },
   {
    "id": "progress-function",
@@ -60956,6 +62512,31 @@
     "at-supports"
    ],
    "exampleOf": "at-supports"
+  },
+  {
+   "id": "shapes-polygon-round",
+   "name": "polygon() round keyword",
+   "description": "The <code>polygon()</code> CSS function accepts the <code>round</code> keyword and a <code>&#x3C;length></code> value that rounds every vertex of the polygon. You can use it to make rounded shapes without computing Bézier curves by hand.",
+   "group": "Clipping, shapes, and masking",
+   "spec": [
+    "https://drafts.csswg.org/css-shapes-1/#funcdef-basic-shape-polygon"
+   ],
+   "status": false,
+   "lowDate": null,
+   "highDate": null,
+   "since": "2026-06-30",
+   "support": {
+    "chrome": "150",
+    "edge": "150",
+    "firefox": "No",
+    "safari": "No",
+    "chrome_android": "150",
+    "safari_ios": "No"
+   },
+   "keys": [
+    "fn-polygon"
+   ],
+   "exampleOf": "fn-polygon"
   },
   {
    "id": "url-referrer-policy",
@@ -61376,38 +62957,6 @@
    "exampleOf": "text-decoration-skip-ink"
   },
   {
-   "id": "media-pseudos",
-   "name": "Media element pseudo-classes",
-   "description": "The <code>:playing</code>, <code>:paused</code>, <code>:seeking</code>, <code>:buffering</code>, <code>:stalled</code>, <code>:muted</code>, and <code>:volume-locked</code> CSS pseudo-classes match <code>&#x3C;audio></code> and <code>&#x3C;video></code> elements based on their state.",
-   "group": "Media elements",
-   "spec": [
-    "https://drafts.csswg.org/selectors-4/#resource-pseudos",
-    "https://html.spec.whatwg.org/multipage/semantics-other.html#pseudo-classes"
-   ],
-   "status": false,
-   "lowDate": null,
-   "highDate": null,
-   "since": "2026-04-21",
-   "support": {
-    "chrome": "No",
-    "edge": "No",
-    "firefox": "150",
-    "safari": "15.4",
-    "chrome_android": "No",
-    "safari_ios": "15.4"
-   },
-   "keys": [
-    "sel-buffering",
-    "sel-muted",
-    "sel-paused",
-    "sel-playing",
-    "sel-seeking",
-    "sel-stalled",
-    "sel-volume-locked"
-   ],
-   "exampleOf": null
-  },
-  {
    "id": "overscroll-behavior",
    "name": "overscroll-behavior",
    "description": "The <code>overscroll-behavior</code> CSS property disables default scrolling behaviors when the edges of a scrolling area are reached.",
@@ -61585,32 +63134,6 @@
     "sel-pseudo-element-highlight"
    ],
    "exampleOf": "sel-pseudo-element-highlight"
-  },
-  {
-   "id": "grid-lanes",
-   "name": "Grid lanes",
-   "description": "The <code>display: grid-lanes</code> and <code>display: inline-grid-lanes</code> CSS declarations create a layout where items are tightly packed in parallel lanes. Items are placed one by one in the lane that has the most available space. Also known as masonry.",
-   "group": "Layout",
-   "spec": [
-    "https://drafts.csswg.org/css-grid-3/"
-   ],
-   "status": false,
-   "lowDate": null,
-   "highDate": null,
-   "since": "2026-03-24",
-   "support": {
-    "chrome": "No",
-    "edge": "No",
-    "firefox": "No",
-    "safari": "No",
-    "chrome_android": "No",
-    "safari_ios": "No"
-   },
-   "keys": [
-    "display",
-    "fit-tolerance"
-   ],
-   "exampleOf": "display"
   },
   {
    "id": "font-family-math",
@@ -62315,7 +63838,7 @@
    "id": "text-wrap-pretty",
    "name": "text-wrap: pretty",
    "description": "The <code>text-wrap: pretty</code> CSS declaration prioritizes better layout over speed when text is broken into multiple lines.",
-   "group": "Text wrap",
+   "group": "Text wrapping and hyphenation",
    "spec": [
     "https://drafts.csswg.org/css-text-4/#valdef-text-wrap-style-pretty"
    ],
@@ -62392,8 +63915,8 @@
   {
    "id": "corner-shape",
    "name": "corner-shape",
-   "description": "The <code>corner-shape</code> CSS property sets the shape of an element's corners when using <code>border-radius</code>, allowing for shapes other than rounded corners. For example, <code>corner-shape: squircle</code> is a shape in between a square and rounded corner.",
-   "group": null,
+   "description": "The <code>corner-shape</code> CSS property sets the shape of an element's <code>border-radius</code> corners, setting shapes other than round. It's a shorthand for many properties that shape corners (as in <code>corner-top-left-shape</code> or <code>corner-block-start-shape</code>, <code>corner-top-shape</code>, or <code>corner-inline-start-shape</code>).",
+   "group": "Borders and outlines",
    "spec": [
     "https://drafts.csswg.org/css-borders-4/#corner-shaping"
    ],
@@ -62642,7 +64165,7 @@
    "id": "hyphenate-limit-chars",
    "name": "Hyphenate limit chars",
    "description": "The <code>hyphenate-limit-chars</code> CSS property sets the number of characters in a word before it is hyphenated and the minimum number of characters on either side of the hyphen.",
-   "group": "Text wrap",
+   "group": "Text wrapping and hyphenation",
    "spec": [
     "https://drafts.csswg.org/css-text-4/#hyphenate-char-limits"
    ],
@@ -63021,7 +64544,7 @@
    "id": "text-wrap",
    "name": "text-wrap",
    "description": "The <code>text-wrap</code> CSS property sets how lines break in text that overflows the container. It is a shorthand for <code>text-wrap-style</code> and <code>text-wrap-mode</code>.",
-   "group": "Text wrap",
+   "group": "Text wrapping and hyphenation",
    "spec": [
     "https://drafts.csswg.org/css-text-4/#text-wrap-shorthand"
    ],
@@ -63397,9 +64920,9 @@
    "spec": [
     "https://html.spec.whatwg.org/multipage/custom-elements.html#custom-state-pseudo-class"
    ],
-   "status": "low",
+   "status": "high",
    "lowDate": "2024-05-17",
-   "highDate": null,
+   "highDate": "2026-11-17",
    "since": "2024-05-17",
    "support": {
     "chrome": "125",
@@ -63422,9 +64945,9 @@
    "spec": [
     "https://drafts.csswg.org/css-values-4/#round-func"
    ],
-   "status": "low",
+   "status": "high",
    "lowDate": "2024-05-17",
-   "highDate": null,
+   "highDate": "2026-11-17",
    "since": "2024-05-17",
    "support": {
     "chrome": "125",
@@ -63449,9 +64972,9 @@
    "spec": [
     "https://drafts.csswg.org/css-viewport/#zoom-property"
    ],
-   "status": "low",
+   "status": "high",
    "lowDate": "2024-05-14",
-   "highDate": null,
+   "highDate": "2026-11-14",
    "since": "2024-05-14",
    "support": {
     "chrome": "1",
@@ -63474,9 +64997,9 @@
    "spec": [
     "https://drafts.csswg.org/css-color-5/#light-dark"
    ],
-   "status": "low",
+   "status": "high",
    "lowDate": "2024-05-13",
-   "highDate": null,
+   "highDate": "2026-11-13",
    "since": "2024-05-13",
    "support": {
     "chrome": "123",
@@ -63495,13 +65018,13 @@
    "id": "text-wrap-balance",
    "name": "text-wrap: balance",
    "description": "The <code>text-wrap: balance</code> CSS declaration balances the length of each line when text is broken into multiple lines. Also known as headline balancing.",
-   "group": "Text wrap",
+   "group": "Text wrapping and hyphenation",
    "spec": [
     "https://drafts.csswg.org/css-text-4/#valdef-text-wrap-style-balance"
    ],
-   "status": "low",
+   "status": "high",
    "lowDate": "2024-05-13",
-   "highDate": null,
+   "highDate": "2026-11-13",
    "since": "2024-05-13",
    "support": {
     "chrome": "114",
@@ -63953,29 +65476,6 @@
    "exampleOf": null
   },
   {
-   "id": "numeric-factory-functions",
-   "name": "Numeric factory functions",
-   "description": "The numeric factory functions, such as <code>CSS.px()</code> or <code>CSS.kHz()</code>, return a <code>CSSUnitValue</code> representing a CSS number value (as in <code>12px</code> or <code>440kHz</code>).",
-   "group": "CSS object models",
-   "spec": [
-    "https://drafts.css-houdini.org/css-typed-om-1/#numeric-factory"
-   ],
-   "status": false,
-   "lowDate": null,
-   "highDate": null,
-   "since": "2023-12-11",
-   "support": {
-    "chrome": "66",
-    "edge": "79",
-    "firefox": "No",
-    "safari": "16.4",
-    "chrome_android": "66",
-    "safari_ios": "16.4"
-   },
-   "keys": [],
-   "exampleOf": null
-  },
-  {
    "id": "dir-pseudo",
    "name": ":dir()",
    "description": "The <code>:dir()</code> CSS functional pseudo-class matches elements by text direction, either right to left (<code>rtl</code>) or left to right (<code>ltr</code>).",
@@ -64243,7 +65743,7 @@
    "id": "word-break-auto-phrase",
    "name": "word-break: auto-phrase",
    "description": "The <code>word-break: auto-phrase</code> CSS declaration specifies that wrapping should occur at natural phrase boundaries, especially in CJK languages.",
-   "group": "Text wrap",
+   "group": "Text wrapping and hyphenation",
    "spec": [
     "https://drafts.csswg.org/css-text-4/#valdef-word-break-auto-phrase"
    ],
@@ -64372,7 +65872,7 @@
    "id": "hyphenate-character",
    "name": "Hyphenate character",
    "description": "The <code>hyphenate-character</code> CSS property sets the character or string to use at the end of a line before a line break.",
-   "group": "Text wrap",
+   "group": "Text wrapping and hyphenation",
    "spec": [
     "https://drafts.csswg.org/css-text-4/#hyphenate-character"
    ],
@@ -64827,29 +66327,6 @@
     "fn-oklch"
    ],
    "exampleOf": "fn-oklab"
-  },
-  {
-   "id": "css-typed-om",
-   "name": "CSS typed object model",
-   "description": "The <code>CSSStyleValue</code> and its subclasses represent CSS values as distinct types instead of only strings. Also known as typed OM.",
-   "group": "CSS object models",
-   "spec": [
-    "https://drafts.css-houdini.org/css-typed-om-1/"
-   ],
-   "status": false,
-   "lowDate": null,
-   "highDate": null,
-   "since": "2023-03-27",
-   "support": {
-    "chrome": "66",
-    "edge": "79",
-    "firefox": "No",
-    "safari": "16.4",
-    "chrome_android": "66",
-    "safari_ios": "16.4"
-   },
-   "keys": [],
-   "exampleOf": null
   },
   {
    "id": "font-synthesis-small-caps",

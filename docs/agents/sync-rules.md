@@ -37,5 +37,5 @@ the feature ids, the MDN matching or the Modern CSS definition.
   sorts the gallery. `keys` are the reference features its compat keys name (a value-level
   key such as `css.properties.text-wrap.balance` maps to `text-wrap`); `exampleOf` is the
   first key with an MDN example, shown when no showcase is written.
-- `data/sources.json` changes on almost every run (package versions, MDN commit); the
-  weekly workflow opens a pull request only when `data/features.json` changes.
+ - `data/sources.json` changes on almost every run (package versions, MDN commit); the
+   weekly `scripts/sync-pr.sh` opens a pull request only when `data/features.json` changes.

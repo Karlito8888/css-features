@@ -22,8 +22,8 @@ vp run preview          # serve dist/ on 4341 (daemonized: `vpx astro preview st
 ## Data
 
 - `scripts/sync.ts` is the only writer of `data/`; `src/data.ts` holds the types both sides share.
-- `data/sources.json` changes on almost every run; the weekly workflow opens a pull request
-  only when `data/features.json` changes.
+- `data/sources.json` changes on almost every run; the weekly `scripts/sync-pr.sh` (user timer
+  `css-sync.timer`, Monday 06:00 UTC) opens a pull request only when `data/features.json` changes.
 - Read `docs/agents/sync-rules.md` when changing the sync, feature ids, MDN matching or the
   Modern CSS definition.
 

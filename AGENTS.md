@@ -39,8 +39,8 @@ vp run preview          # serve dist/ on 4341 (daemonized: `vpx astro preview st
 ## Deployment
 
 - Cloudflare Worker `css-features` in the `charmaweb11@gmail.com` account, deployed by
-  `.github/workflows/deploy.yml` on every push to `main` (secret `CLOUDFLARE_API_TOKEN`,
-  variable `CLOUDFLARE_ACCOUNT_ID`).
+  Cloudflare Workers Builds on every push to `main` (build `vp run gate`, settings in the
+  dashboard, Settings > Build).
 - Preview frames are `srcdoc` documents and inherit the page's Content-Security-Policy
   (`public/_headers`): MDN examples load images, fonts, stylesheets and media from `https:`
   hosts, the paint() example a worklet from `https://mdn.github.io/houdini-examples/`, and
